@@ -1,0 +1,15 @@
+CareerAI | Windows local setup
+1. Extract the whole folder. Install Python 3.12 with the Python launcher.
+2. Start MySQL in XAMPP. Default connection is root, blank password, port 3306.
+   For custom settings edit .env after first run. Keep this file private.
+3. Double-click START.bat. First install needs internet. Keep this window open.
+4. For a new admin, type your own password twice (typing is invisible).
+   Use 10 or more characters including letters and digits.
+5. Open http://127.0.0.1:5000/login and use admin@careerai.local or your ADMIN_EMAIL.
+   Existing admin? Use your original password or run RESET_ADMIN.bat after setup.
+   A reset changes the configured active admin in your connected database.
+6. For student access use Register. Accounts are stored in MySQL on your PC.
+   The ZIP does not include old accounts. Use your existing database to keep them.
+7. Later launches: start MySQL and run START.bat. Stop the server with Ctrl+C.
+Use a separate database for testing. Back up an existing database before setup.
+See README.md for optional NLP and OCR setup and model training.

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+  <h2 class="fw-bold mb-1">Account Profile</h2>
+  <p class="text-muted-cai mb-4">Manage your personal details and password security.</p>
+
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="cai-card p-4 text-center h-100">
+        <div class="cai-brand-mark mx-auto mb-3" style="width: 72px; height: 72px; font-size: 2rem; border-radius: 20px;">
+          {{ user.full_name[0]|upper if user.full_name else 'U' }}
+        </div>
+        <h5 class="fw-bold mb-0">{{ user.full_name }}</h5>
+        <div class="small text-muted-cai mb-2">{{ user.email }}</div>
+        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 text-uppercase">{{ user.role }}</span>
+        <hr class="my-4 border-cai">
+        <div class="row g-2 text-center">
+          <div class="col-6">
+            <div class="fw-bold fs-4">{{ summary.total_resumes if summary else 0 }}</div>
+            <div class="small text-muted-cai">Resumes</div>
+          </div>
+          <div class="col-6">
+            <div class="fw-bold fs-4 text-primary-cai">{{ summary.best_score|round(1) if summary else 0 }}</div>
+            <div class="small text-muted-cai">Best Score</div>
+          </div>
+        </div>
+        <div class="small text-muted-cai mt-4">
+          Member since {{ user.created_at.strftime('%B %Y') if user.created_at else '' }}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8 d-flex flex-column gap-4">
+      <div class="cai-card p-4">
+        <h5 class="fw-bold mb-3">Profile Information</h5>
+        <form method="post" action="{{ url_for('profile') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="action" value="update_profile">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Full Name</label>
+              <input type="text" name="full_name" class="form-control" value="{{ user.full_name }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Email (Read-Only)</label>
+              <input type="email" class="form-control bg-light" value="{{ user.email }}" disabled>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Career Headline</label>
+              <input type="text" name="headline" class="form-control" value="{{ user.headline or '' }}" placeholder="e.g., B.Tech CSE Final Year Student">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Location</label>
+              <input type="text" name="location" class="form-control" value="{{ user.location or '' }}" placeholder="City, Country">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Phone</label>
+              <input type="text" name="phone" class="form-control" value="{{ user.phone or '' }}" placeholder="+91 ...">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-cai-primary mt-4">Save Changes</button>
+        </form>
+      </div>
+
+      <div class="cai-card p-4">
+        <h5 class="fw-bold mb-3">Change Password</h5>
+        <form method="post" action="{{ url_for('profile') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="action" value="change_password">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label small fw-semibold">Current Password</label>
+              <input type="password" name="current_password" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-semibold">New Password</label>
+              <input type="password" name="new_password" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-semibold">Confirm New Password</label>
+              <input type="password" name="confirm_password" class="form-control" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-cai-outline mt-4">Update Password</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

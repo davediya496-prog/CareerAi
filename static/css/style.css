@@ -1,0 +1,438 @@
+/* CareerAI – Modern SaaS Design System
+ * Clean white & soft lavender/blue aesthetic
+ */
+
+:root {
+  --cai-bg: #f6f7fc;
+  --cai-surface: #ffffff;
+  --cai-surface-soft: #f2f4ff;
+  --cai-border: #e5e8f4;
+  --cai-text: #161c2d;
+  --cai-muted: #5f6b85;
+  --cai-primary: #5b5ce6;
+  --cai-primary-dark: #4546c7;
+  --cai-primary-soft: #eef0ff;
+  --cai-accent: #7c3aed;
+  --cai-blue: #3b82f6;
+  --cai-blue-soft: #eff6ff;
+  --cai-success: #10b981;
+  --cai-success-soft: #ecfdf5;
+  --cai-warning: #f59e0b;
+  --cai-warning-soft: #fffbeb;
+  --cai-danger: #ef4444;
+  --cai-danger-soft: #fef2f2;
+  --cai-radius: 16px;
+  --cai-radius-sm: 12px;
+  --cai-shadow: 0 8px 28px rgba(31, 41, 90, 0.06);
+  --cai-shadow-hover: 0 14px 36px rgba(91, 92, 230, 0.12);
+}
+
+html, body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--cai-bg);
+  color: var(--cai-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Navbar */
+.cai-navbar {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--cai-border);
+  padding: 0.75rem 0;
+}
+
+.cai-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--cai-primary), var(--cai-blue));
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: 0 4px 14px rgba(91, 92, 230, 0.3);
+}
+
+.cai-navbar .nav-link {
+  color: var(--cai-muted);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  transition: all 0.18s ease;
+}
+
+.cai-navbar .nav-link:hover,
+.cai-navbar .nav-link.active {
+  color: var(--cai-primary);
+  background-color: var(--cai-primary-soft);
+}
+
+/* Buttons */
+.btn-cai-primary {
+  background: linear-gradient(135deg, var(--cai-primary), var(--cai-accent));
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 0.62rem 1.35rem;
+  box-shadow: 0 6px 18px rgba(91, 92, 230, 0.25);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.btn-cai-primary:hover,
+.btn-cai-primary:focus {
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(91, 92, 230, 0.34);
+  filter: brightness(1.03);
+}
+
+.btn-cai-outline {
+  background: #fff;
+  color: var(--cai-primary);
+  border: 1.5px solid var(--cai-border);
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 0.58rem 1.25rem;
+  transition: all 0.18s ease;
+}
+
+.btn-cai-outline:hover {
+  border-color: var(--cai-primary);
+  background: var(--cai-primary-soft);
+  color: var(--cai-primary-dark);
+}
+
+/* Cards */
+.cai-card {
+  background: var(--cai-surface);
+  border: 1px solid var(--cai-border);
+  border-radius: var(--cai-radius);
+  box-shadow: var(--cai-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.cai-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--cai-shadow-hover);
+  border-color: #d2d7f6;
+}
+
+.cai-card-soft {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7ff 100%);
+  border: 1px solid var(--cai-border);
+  border-radius: var(--cai-radius);
+}
+
+/* Hero Section */
+.cai-hero {
+  background: radial-gradient(circle at 12% 20%, rgba(91, 92, 230, 0.12), transparent 42%),
+              radial-gradient(circle at 88% 15%, rgba(59, 130, 246, 0.12), transparent 40%),
+              linear-gradient(180deg, #ffffff 0%, #f5f7ff 100%);
+  border-bottom: 1px solid var(--cai-border);
+  padding: 4.5rem 0 4rem;
+}
+
+.cai-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--cai-primary-soft);
+  color: var(--cai-primary-dark);
+  border: 1px solid #d9ddfc;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.cai-gradient-text {
+  background: linear-gradient(120deg, var(--cai-primary), var(--cai-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Stat / Metric Icons */
+.cai-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.icon-lavender { background: var(--cai-primary-soft); color: var(--cai-primary); }
+.icon-blue { background: var(--cai-blue-soft); color: var(--cai-blue); }
+.icon-green { background: var(--cai-success-soft); color: var(--cai-success); }
+.icon-amber { background: var(--cai-warning-soft); color: var(--cai-warning); }
+.icon-red { background: var(--cai-danger-soft); color: var(--cai-danger); }
+
+/* Skill Tags */
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin: 0.18rem;
+  border: 1px solid transparent;
+}
+
+.skill-tag-primary {
+  background: var(--cai-primary-soft);
+  color: var(--cai-primary-dark);
+  border-color: #d8dcfc;
+}
+
+.skill-tag-match {
+  background: var(--cai-success-soft);
+  color: #047857;
+  border-color: #a7f3d0;
+}
+
+.skill-tag-missing {
+  background: var(--cai-danger-soft);
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.skill-tag-neutral {
+  background: #f1f5f9;
+  color: #334155;
+  border-color: #e2e8f0;
+}
+
+/* Score Ring */
+.score-ring {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(var(--cai-primary) calc(var(--pct, 0) * 1%), #e9ecf8 0);
+  position: relative;
+  margin: 0 auto;
+}
+
+.score-ring-inner {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 8px rgba(31, 41, 90, 0.05);
+}
+
+/* Upload Dropzone */
+.cai-dropzone {
+  border: 2px dashed #c7cef5;
+  background: linear-gradient(180deg, #fafbff 0%, #f3f5ff 100%);
+  border-radius: 20px;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cai-dropzone:hover,
+.cai-dropzone.drag-active {
+  border-color: var(--cai-primary);
+  background: var(--cai-primary-soft);
+  transform: scale(1.005);
+}
+
+/* Progress bars */
+.cai-progress {
+  height: 9px;
+  border-radius: 999px;
+  background-color: #e9ecf8;
+  overflow: hidden;
+}
+
+.cai-progress .progress-bar {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cai-primary), var(--cai-blue));
+}
+
+/* Auth layout */
+.cai-auth-wrapper {
+  min-height: calc(100vh - 150px);
+  display: flex;
+  align-items: center;
+  padding: 2.5rem 0;
+}
+
+/* Tables */
+.cai-table thead th {
+  background: #f5f7ff;
+  color: var(--cai-muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  border-bottom: 1px solid var(--cai-border);
+  padding: 0.85rem 1rem;
+}
+
+.cai-table tbody td {
+  padding: 0.9rem 1rem;
+  vertical-align: middle;
+  border-color: #eef1f8;
+}
+
+/* Admin nav pills */
+.admin-subnav .nav-link {
+  border-radius: 10px;
+  color: var(--cai-muted);
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.5rem 0.95rem;
+}
+
+.admin-subnav .nav-link.active {
+  background: var(--cai-primary);
+  color: #fff;
+}
+
+/* Form controls */
+.form-control, .form-select {
+  border-radius: 11px;
+  border: 1.5px solid var(--cai-border);
+  padding: 0.62rem 0.9rem;
+  font-size: 0.94rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--cai-primary);
+  box-shadow: 0 0 0 0.2rem rgba(91, 92, 230, 0.14);
+}
+
+/* Footer */
+.cai-footer {
+  background: #ffffff;
+  border-top: 1px solid var(--cai-border);
+  padding: 1.75rem 0;
+  color: var(--cai-muted);
+  font-size: 0.88rem;
+}
+
+/* Step indicator */
+.step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--cai-primary), var(--cai-blue));
+  color: #fff;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Loading overlay for upload */
+.upload-loading-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(22, 28, 45, 0.52);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-loading-overlay.active {
+  display: flex;
+}
+
+/* Subtle utility */
+.text-muted-cai { color: var(--cai-muted) !important; }
+.text-primary-cai { color: var(--cai-primary) !important; }
+.bg-soft-cai { background-color: var(--cai-surface-soft); }
+.border-cai { border-color: var(--cai-border) !important; }
+.chart-container { position: relative; height: 280px; width: 100%; }
+.chart-container-sm { position: relative; height: 230px; width: 100%; }
+
+/* Job cards & company monogram avatars */
+.company-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--cai-primary), var(--cai-blue));
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(91, 92, 230, 0.22);
+}
+
+.company-avatar.dataset-avatar {
+  background: linear-gradient(135deg, #64748b, #475569);
+  box-shadow: none;
+}
+
+.job-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  background: #f5f7ff;
+  border: 1px solid var(--cai-border);
+  color: var(--cai-muted);
+}
+
+.explain-panel {
+  background: linear-gradient(180deg, #f8f9ff 0%, #f1f4ff 100%);
+  border: 1px solid #d9ddfc;
+  border-radius: 14px;
+}
+
+.pw-toggle-btn {
+  border-top-right-radius: 11px !important;
+  border-bottom-right-radius: 11px !important;
+  border: 1.5px solid var(--cai-border);
+  border-left: 0;
+  background: #ffffff;
+  color: var(--cai-muted);
+}
+
+.pw-toggle-btn:hover {
+  color: var(--cai-primary);
+  background: var(--cai-primary-soft);
+}
+
+.input-group > .form-control.has-pw-toggle {
+  border-right: 0;
+}

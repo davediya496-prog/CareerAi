@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Sign In{% endblock %}
+
+{% block content %}
+<div class="cai-auth-wrapper">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-5">
+        <div class="cai-card p-4 p-md-5">
+          <div class="text-center mb-4">
+            <span class="cai-brand-mark mx-auto mb-3" style="width: 48px; height: 48px; font-size: 1.3rem;">
+              <i class="bi bi-stars"></i>
+            </span>
+            <h3 class="fw-bold mb-1">Welcome Back</h3>
+            <p class="text-muted-cai small mb-0">Sign in to access your CareerAI dashboard and resume reports.</p>
+          </div>
+
+          <form method="post" action="{{ url_for('login', next=request.args.get('next', '')) }}" novalidate>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="mb-3">
+              <label for="email" class="form-label small fw-semibold">Email Address</label>
+              <input type="email" class="form-control" id="email" name="email" value="{{ email or '' }}" placeholder="you@example.com" required autofocus>
+            </div>
+            <div class="mb-4">
+              <label for="password" class="form-label small fw-semibold">Password</label>
+              <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="btn btn-cai-primary w-100 py-2">
+              <i class="bi bi-box-arrow-in-right me-1"></i>Sign In
+            </button>
+          </form>
+
+          <hr class="my-4 border-cai">
+          <p class="text-center small text-muted-cai mb-0">
+            New to CareerAI?
+            <a href="{{ url_for('register') }}" class="text-primary-cai fw-semibold text-decoration-none">Create an account</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,77 @@
+{
+  "generated_at_utc": "2026-12-19T04:33:18.564656+00:00",
+  "datasets": {
+    "skills": {
+      "file": "dataset/skills.csv",
+      "rows": 492,
+      "external_skills_merged": 228,
+      "source": "Curated IT/CS taxonomy (supplemented when external skills.csv is available)",
+      "license": "MIT / Project Taxonomy",
+      "sha256": "67383ba03bb0fcf0d9bfd64f3da9bade4d88ca429d9d8be0f74a830cdf4407b4"
+    },
+    "resumes": {
+      "file": "dataset/resume_dataset.csv",
+      "status": "ready",
+      "raw_rows": 2484,
+      "rows": 2481,
+      "duplicates_removed": 3,
+      "categories_count": 23,
+      "category_distribution": {
+        "Software Engineer": 238,
+        "Business-Development": 119,
+        "Advocate": 118,
+        "Accountant": 118,
+        "Chef": 118,
+        "Fitness": 117,
+        "Finance": 117,
+        "Aviation": 116,
+        "Sales": 116,
+        "Banking": 115,
+        "Consultant": 115,
+        "Healthcare": 115,
+        "Construction": 112,
+        "Public-Relations": 111,
+        "Hr": 110,
+        "Designer": 107,
+        "Arts": 103,
+        "Teacher": 102,
+        "Apparel": 97,
+        "Digital-Media": 96,
+        "Agriculture": 63,
+        "Automobile": 36,
+        "Bpo": 22
+      },
+      "source": "Hugging Face / Kaggle snehaanbhawal/resume-dataset (opensporks/resumes, Resume/Resume.csv)",
+      "license": "CC0-1.0 (Public Domain)",
+      "sha256": "df8d58fcdc1dc8ecd2ea53f05d170d6e836fdba928e685d9a78fcbeb54ba1828"
+    },
+    "jobs": {
+      "file": "dataset/jobs.csv",
+      "status": "ready",
+      "raw_rows": 514,
+      "rows": 367,
+      "original_hf_rows": 349,
+      "sample_portal_reference_rows": 18,
+      "duplicates_or_invalid_removed": 147,
+      "categories_count": 13,
+      "category_distribution": {
+        "Software Engineer": 192,
+        "Cloud Engineer": 45,
+        "Cybersecurity Analyst": 39,
+        "Web Developer": 23,
+        "Data Engineer": 17,
+        "Machine Learning Engineer": 15,
+        "Data Scientist": 9,
+        "Mobile Developer": 7,
+        "QA Engineer": 5,
+        "Python Developer": 5,
+        "Database Administrator": 5,
+        "AI Engineer": 3,
+        "Java Developer": 2
+      },
+      "source": "Hugging Face: NxtGenIntern/IT_Job_Roles_Skills_Certifications_Dataset + NxtGenIntern/job_titles_and_descriptions + 18 clearly labeled Sample Role Profiles linking to verified HTTP-200 official company career portals",
+      "license": "MIT (HF datasets) / Official Careers Portal Links",
+      "sha256": "88c79e2e4ebcfb239c23f4f202e1399361ca6839e7e601bc463cc3afd2789c5d"
+    }
+  }
+}

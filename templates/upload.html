@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Upload Resume{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="mb-4 text-center">
+        <span class="cai-pill mb-2"><i class="bi bi-shield-check"></i> Secure Local Processing</span>
+        <h2 class="fw-bold">Upload Your Resume for AI Analysis</h2>
+        <p class="text-muted-cai">Supported formats: <strong>PDF</strong> and <strong>DOCX</strong> · Large resumes supported (no fixed file size limit)</p>
+      </div>
+
+      {% if not clf_ready %}
+      <div class="alert alert-warning rounded-4 border-0 shadow-sm mb-4">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <strong>Notice:</strong> The ML classifier model artifacts are not trained yet. Resume parsing, scoring, and skill extraction will still work, but category prediction requires running <code>python scripts/train_model.py</code>.
+      </div>
+      {% endif %}
+
+      <div class="cai-card p-4 p-md-5">
+        <form id="resumeUploadForm" method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+          <div id="resumeDropzone" class="cai-dropzone mb-4">
+            <input type="file" id="resumeFileInput" name="resume_file" accept=".pdf,.docx" class="d-none" required>
+            <div class="cai-icon-box icon-lavender mx-auto mb-3" style="width: 66px; height: 66px; font-size: 2rem;">
+              <i class="bi bi-cloud-arrow-up"></i>
+            </div>
+            <h5 class="fw-bold mb-1">Drag & drop your resume here</h5>
+            <p class="text-muted-cai small mb-3">or click anywhere inside this box to browse your computer</p>
+            <span class="btn btn-cai-outline btn-sm">Choose PDF or DOCX</span>
+          </div>
+
+          <div id="selectedFileInfo" class="d-none p-3 rounded-4 bg-soft-cai border border-cai mb-4 align-items-center gap-3">
+            <div class="cai-icon-box icon-green"><i class="bi bi-file-earmark-check"></i></div>
+            <div class="flex-grow-1">
+              <div id="selectedFileName" class="fw-semibold text-dark"></div>
+              <div id="selectedFileSize" class="small text-muted-cai"></div>
+            </div>
+            <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">Ready</span>
+          </div>
+
+          <button type="submit" class="btn btn-cai-primary btn-lg w-100">
+            <i class="bi bi-stars me-2"></i>Analyze Resume & Recommend Jobs
+          </button>
+        </form>
+      </div>
+
+      <div class="row g-3 mt-3">
+        <div class="col-md-4">
+          <div class="cai-card-soft p-3 h-100">
+            <div class="fw-semibold small mb-1"><i class="bi bi-lock text-primary-cai me-1"></i>Validated Uploads</div>
+            <div class="small text-muted-cai">Only PDF and DOCX files are accepted, with magic-byte verification and chunked streaming.</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="cai-card-soft p-3 h-100">
+            <div class="fw-semibold small mb-1"><i class="bi bi-cpu text-primary-cai me-1"></i>Real NLP & ML</div>
+            <div class="small text-muted-cai">NLTK preprocessing, skill extraction, Scikit-learn classification & TF-IDF matching.</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="cai-card-soft p-3 h-100">
+            <div class="fw-semibold small mb-1"><i class="bi bi-eye text-primary-cai me-1"></i>Private History</div>
+            <div class="small text-muted-cai">Your resumes are scoped strictly to your account and can be deleted anytime.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Analyzing Overlay -->
+<div id="uploadLoadingOverlay" class="upload-loading-overlay">
+  <div class="cai-card p-4 p-md-5 text-center" style="max-width: 380px;">
+    <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;" role="status"></div>
+    <h5 class="fw-bold mb-1">Analyzing Your Resume...</h5>
+    <p class="small text-muted-cai mb-0">Extracting text, identifying skills, scoring sections, predicting career category, and ranking matching jobs. Large files may take longer to process.</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Admin — ML Model Metrics{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+  {% set admin_title = 'ML Model Evaluation Metrics' %}
+  {% include "admin/_nav.html" %}
+
+  {% if not metrics %}
+  <div class="cai-card p-5 text-center">
+    <h5 class="fw-bold mb-2">Model Metrics Not Available</h5>
+    <p class="text-muted-cai mb-0">Run <code>python scripts/train_model.py</code> to train, evaluate, and persist ML performance metrics.</p>
+  </div>
+  {% else %}
+  <div class="row g-3 g-md-4 mb-4">
+    <div class="col-sm-6 col-lg-3">
+      <div class="cai-card p-4">
+        <div class="small text-muted-cai fw-semibold">Selected Best Model</div>
+        <div class="fs-5 fw-bold text-primary-cai mt-1">{{ metrics.best_model_name }}</div>
+        <div class="small text-muted-cai mt-1">{{ metrics.num_classes }} classes · {{ metrics.dataset_rows_used }} rows</div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="cai-card p-4">
+        <div class="small text-muted-cai fw-semibold">Test Accuracy</div>
+        <div class="fs-2 fw-bold mt-1">{{ (metrics.accuracy * 100)|round(2) }}%</div>
+        <div class="small text-muted-cai mt-1">{{ metrics.test_samples }} held-out samples</div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="cai-card p-4">
+        <div class="small text-muted-cai fw-semibold">Weighted Precision / Recall</div>
+        <div class="fs-4 fw-bold mt-1">{{ (metrics.precision_weighted * 100)|round(1) }}% / {{ (metrics.recall_weighted * 100)|round(1) }}%</div>
+        <div class="small text-muted-cai mt-1">Measured on test split</div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="cai-card p-4">
+        <div class="small text-muted-cai fw-semibold">Weighted F1 / Macro F1</div>
+        <div class="fs-4 fw-bold text-success mt-1">{{ (metrics.f1_weighted * 100)|round(1) }}% / {{ (metrics.f1_macro * 100)|round(1) }}%</div>
+        <div class="small text-muted-cai mt-1">Vocab: {{ metrics.vocabulary_size }} TF-IDF terms</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Methodology Note -->
+  <div class="alert alert-info rounded-4 border-0 small mb-4">
+    <i class="bi bi-info-circle-fill me-2"></i>
+    <strong>Evaluation Methodology:</strong> {{ metrics.methodology }}
+  </div>
+
+  <!-- Benchmark Table -->
+  <div class="cai-card p-4 mb-4">
+    <h5 class="fw-bold mb-3">Classifier Benchmark Comparison</h5>
+    <div class="table-responsive">
+      <table class="table cai-table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Accuracy</th>
+            <th>Precision (W)</th>
+            <th>Recall (W)</th>
+            <th>F1-Score (W)</th>
+            <th>F1-Score (Macro)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in metrics.model_comparison %}
+          <tr {% if row.model_name == metrics.best_model_name %}class="table-primary bg-opacity-10"{% endif %}>
+            <td class="fw-bold">
+              {{ row.model_name }}
+              {% if row.model_name == metrics.best_model_name %}
+              <span class="badge bg-primary rounded-pill ms-1">Selected</span>
+              {% endif %}
+            </td>
+            <td>{{ (row.accuracy * 100)|round(2) }}%</td>
+            <td>{{ (row.precision_weighted * 100)|round(2) }}%</td>
+            <td>{{ (row.recall_weighted * 100)|round(2) }}%</td>
+            <td class="fw-bold">{{ (row.f1_weighted * 100)|round(2) }}%</td>
+            <td>{{ (row.f1_macro * 100)|round(2) }}%</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Plots -->
+  <div class="row g-4 mb-4">
+    <div class="col-lg-6">
+      <div class="cai-card p-4 h-100 text-center">
+        <h5 class="fw-bold mb-3 text-start">Model Comparison Chart</h5>
+        <img src="{{ url_for('static', filename='images/model_comparison.png') }}" class="img-fluid rounded-3 border border-cai" alt="Model comparison chart">
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="cai-card p-4 h-100 text-center">
+        <h5 class="fw-bold mb-3 text-start">Confusion Matrix (Held-Out Test Split)</h5>
+        <img src="{{ url_for('static', filename='images/confusion_matrix.png') }}" class="img-fluid rounded-3 border border-cai" alt="Confusion matrix">
+      </div>
+    </div>
+  </div>
+
+  <!-- Per-Class Report -->
+  <div class="cai-card p-4">
+    <h5 class="fw-bold mb-3">Per-Class Evaluation Report</h5>
+    <div class="table-responsive">
+      <table class="table cai-table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1-Score</th>
+            <th>Test Support</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cls_name, vals in metrics.per_class_report.items() %}
+          <tr>
+            <td class="fw-semibold">{{ cls_name }}</td>
+            <td>{{ (vals.precision * 100)|round(1) }}%</td>
+            <td>{{ (vals.recall * 100)|round(1) }}%</td>
+            <td class="fw-bold">{{ (vals.f1_score * 100)|round(1) }}%</td>
+            <td>{{ vals.support }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

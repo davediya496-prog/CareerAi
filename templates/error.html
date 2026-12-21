@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="cai-card p-5 text-center mx-auto" style="max-width: 560px;">
+    <div class="display-3 fw-bold text-primary-cai mb-2">{{ code }}</div>
+    <h4 class="fw-bold mb-2">Something Went Wrong</h4>
+    <p class="text-muted-cai mb-4">{{ message }}</p>
+    <a href="{{ url_for('dashboard' if session.get('user_id') else 'index') }}" class="btn btn-cai-primary">
+      <i class="bi bi-house me-1"></i>Return Home
+    </a>
+  </div>
+</div>
+{% endblock %}

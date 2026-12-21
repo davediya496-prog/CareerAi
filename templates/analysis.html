@@ -1,0 +1,286 @@
+{% extends "base.html" %}
+{% block title %}Analysis Results — {{ resume.original_filename }}{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+  <!-- Header -->
+  <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+    <div>
+      <span class="cai-pill mb-2"><i class="bi bi-check-circle-fill"></i> Analysis Complete</span>
+      <h2 class="fw-bold mb-1">{{ resume.original_filename }}</h2>
+      <p class="text-muted-cai small mb-0">
+        {% if resume.candidate_name %}<strong>{{ resume.candidate_name }}</strong> · {% endif %}
+        {% if resume.candidate_email %}{{ resume.candidate_email }} · {% endif %}
+        {% if resume.candidate_phone %}{{ resume.candidate_phone }} · {% endif %}
+        Uploaded {{ resume.uploaded_at.strftime('%Y-%m-%d %H:%M') if resume.uploaded_at else '' }}
+      </p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{{ url_for('recommendations', resume_id=resume.id) }}" class="btn btn-cai-primary btn-sm">
+        <i class="bi bi-briefcase me-1"></i>View Job Matches
+      </a>
+      <a href="{{ url_for('skill_gap', resume_id=resume.id) }}" class="btn btn-cai-outline btn-sm">
+        <i class="bi bi-bar-chart-steps me-1"></i>Skill Gap Report
+      </a>
+      <a href="{{ url_for('upload') }}" class="btn btn-light border border-cai rounded-3 btn-sm">
+        <i class="bi bi-plus-circle me-1"></i>Analyze Another
+      </a>
+    </div>
+  </div>
+
+  <!-- Top Row: Score Ring + ML Career Prediction + Quick Breakdown -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-5 col-lg-4">
+      <div class="cai-card p-4 text-center h-100 d-flex flex-column justify-content-center">
+        <div class="small text-uppercase fw-bold text-muted-cai mb-3">Overall Resume Score</div>
+        <div class="score-ring mb-3" style="--pct: {{ analysis.overall_score }};">
+          <div class="score-ring-inner">
+            <span class="fs-1 fw-bold text-dark lh-1">{{ analysis.overall_score|round(1) }}</span>
+            <span class="small text-muted-cai">/ 100</span>
+          </div>
+        </div>
+        {% if analysis.overall_score >= 80 %}
+          <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2 mx-auto">Excellent Resume</span>
+        {% elif analysis.overall_score >= 65 %}
+          <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mx-auto">Strong Resume</span>
+        {% elif analysis.overall_score >= 50 %}
+          <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-2 mx-auto">Good Foundation</span>
+        {% else %}
+          <span class="badge bg-danger-subtle text-danger rounded-pill px-3 py-2 mx-auto">Needs Improvement</span>
+        {% endif %}
+        <p class="small text-muted-cai mt-3 mb-0">
+          Transparent deterministic score computed from weighted rubric criteria.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-7 col-lg-4">
+      <div class="cai-card p-4 h-100">
+        <div class="small text-uppercase fw-bold text-muted-cai mb-2">ML Career Category Prediction</div>
+        <h4 class="fw-bold text-primary-cai mb-1">{{ analysis.predicted_category }}</h4>
+        <div class="small text-muted-cai mb-3">
+          Model Confidence: <strong class="text-dark">{{ analysis.prediction_confidence|round(1) }}%</strong>
+        </div>
+
+        {% if analysis.top_categories %}
+        <div class="d-flex flex-column gap-3 mt-3">
+          {% for cat in analysis.top_categories %}
+          <div>
+            <div class="d-flex justify-content-between small mb-1">
+              <span class="fw-semibold">{{ cat.category }}</span>
+              <span class="text-muted-cai">{{ cat.probability }}%</span>
+            </div>
+            <div class="progress cai-progress">
+              <div class="progress-bar" style="width: {{ cat.probability }}%;"></div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <hr class="my-3 border-cai">
+        <div class="d-flex justify-content-between small">
+          <span class="text-muted-cai">Skills Extracted</span>
+          <strong>{{ skills|length }}</strong>
+        </div>
+        <div class="d-flex justify-content-between small mt-1">
+          <span class="text-muted-cai">Top Job Match</span>
+          <strong>{% if recommendations %}{{ recommendations[0].match_percentage|round(1) }}%{% else %}—{% endif %}</strong>
+        </div>
+        <div class="d-flex justify-content-between small mt-1">
+          <span class="text-muted-cai">Skill Match vs Jobs</span>
+          <strong>{{ skill_gap.skill_match_percentage|round(1) }}%</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="cai-card p-4 h-100">
+        <div class="small text-uppercase fw-bold text-muted-cai mb-2">Scoring Breakdown</div>
+        <div class="chart-container-sm">
+          <canvas id="scoreBreakdownChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rubric Detail Table -->
+  <div class="cai-card p-4 mb-4">
+    <h5 class="fw-bold mb-3">Detailed Scoring Rubric</h5>
+    <div class="row g-3">
+      {% for key, item in analysis.score_breakdown.items() %}
+      {% set pct = (item.score / item.max * 100) if item.max > 0 else 0 %}
+      <div class="col-md-6 col-lg-4">
+        <div class="p-3 rounded-4 bg-soft-cai border border-cai h-100">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="fw-semibold small">{{ item.label }}</span>
+            <span class="fw-bold text-primary-cai small">{{ item.score|round(1) }} / {{ item.max }}</span>
+          </div>
+          <div class="progress cai-progress">
+            <div class="progress-bar" style="width: {{ pct }}%;"></div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Identified Skills by Category -->
+  <div class="cai-card p-4 mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h5 class="fw-bold mb-0">Identified Technical Skills ({{ skills|length }})</h5>
+        <div class="small text-muted-cai">Normalized via <code>dataset/skills.csv</code> taxonomy</div>
+      </div>
+    </div>
+    {% if skills_by_category %}
+    <div class="row g-3">
+      {% for cat, cat_skills in skills_by_category.items() %}
+      <div class="col-md-6">
+        <div class="p-3 rounded-4 bg-soft-cai border border-cai h-100">
+          <div class="fw-bold small text-dark mb-2">{{ cat }} <span class="text-muted-cai">({{ cat_skills|length }})</span></div>
+          <div>
+            {% for sk in cat_skills %}
+            <span class="skill-tag skill-tag-primary">{{ sk }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted-cai mb-0">No taxonomy skills were matched in this resume.</p>
+    {% endif %}
+  </div>
+
+  <!-- Strengths, Weaknesses, Suggestions -->
+  <div class="row g-4 mb-4">
+    <div class="col-lg-4">
+      <div class="cai-card p-4 h-100">
+        <h5 class="fw-bold text-success mb-3"><i class="bi bi-check-circle me-2"></i>Strengths</h5>
+        <ul class="list-unstyled d-flex flex-column gap-2 mb-0 small">
+          {% for item in analysis.strengths %}
+          <li class="p-2 rounded-3 bg-success-subtle text-dark"><i class="bi bi-check2 text-success me-1"></i>{{ item }}</li>
+          {% else %}
+          <li class="text-muted-cai">Upload a more detailed resume to surface key strengths.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="cai-card p-4 h-100">
+        <h5 class="fw-bold text-danger mb-3"><i class="bi bi-exclamation-triangle me-2"></i>Weaknesses</h5>
+        <ul class="list-unstyled d-flex flex-column gap-2 mb-0 small">
+          {% for item in analysis.weaknesses %}
+          <li class="p-2 rounded-3 bg-danger-subtle text-dark"><i class="bi bi-x-circle text-danger me-1"></i>{{ item }}</li>
+          {% else %}
+          <li class="text-muted-cai">No major structural weaknesses detected!</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="cai-card p-4 h-100">
+        <h5 class="fw-bold text-primary-cai mb-3"><i class="bi bi-lightbulb me-2"></i>Improvement Suggestions</h5>
+        <ul class="list-unstyled d-flex flex-column gap-2 mb-0 small">
+          {% for item in analysis.suggestions %}
+          <li class="p-2 rounded-3 bg-soft-cai border border-cai text-dark"><i class="bi bi-arrow-right-short text-primary-cai me-1"></i>{{ item }}</li>
+          {% else %}
+          <li class="text-muted-cai">Your resume meets all key heuristic checks.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resume Improvement Assistant -->
+  <div id="assistant" class="cai-card p-4 mb-4">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+      <div>
+        <h5 class="fw-bold mb-0"><i class="bi bi-magic text-primary-cai me-2"></i>Resume Improvement Assistant</h5>
+        <div class="small text-muted-cai">Actionable guidance grounded strictly in your uploaded resume and matched job requirements (no fabricated claims).</div>
+      </div>
+    </div>
+    <div class="row g-3">
+      {% for item in assistant_feedback %}
+      <div class="col-md-6">
+        <div class="p-3 rounded-4 bg-soft-cai border border-cai h-100">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="fw-bold small text-dark"><i class="bi {{ item.icon }} text-primary-cai me-1"></i>{{ item.category }}</span>
+            <span class="badge bg-{{ item.badge }}-subtle text-{{ item.badge if item.badge != 'warning' else 'warning-emphasis' }} rounded-pill">{{ item.priority }}</span>
+          </div>
+          <div class="small text-dark mb-1">{{ item.summary }}</div>
+          <div class="small text-muted-cai"><strong>Next step:</strong> {{ item.action }}</div>
+        </div>
+      </div>
+      {% else %}
+      <div class="col-12 small text-muted-cai">Your resume looks strong across all assistant checks.</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Extracted Keywords & Missing Skills Preview -->
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="cai-card p-4 h-100">
+        <h5 class="fw-bold mb-2">Top Extracted Keywords (NLP)</h5>
+        <p class="small text-muted-cai mb-3">High-frequency lemmatized terms & bigrams after stopword removal.</p>
+        <div>
+          {% for kw in analysis.extracted_keywords %}
+          <span class="skill-tag skill-tag-neutral">{{ kw.term }} <span class="text-muted-cai">×{{ kw.count }}</span></span>
+          {% else %}
+          <span class="text-muted-cai small">No keywords extracted.</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="cai-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5 class="fw-bold mb-0">Missing Skills (Top Matched Jobs)</h5>
+          <a href="{{ url_for('skill_gap', resume_id=resume.id) }}" class="small text-primary-cai fw-semibold text-decoration-none">Analyze Gaps →</a>
+        </div>
+        <p class="small text-muted-cai mb-3">Skills frequently requested in your top recommended roles but absent from this resume.</p>
+        <div>
+          {% for sk in skill_gap.missing_skills[:16] %}
+          <span class="skill-tag skill-tag-missing">{{ sk }}</span>
+          {% else %}
+          <span class="text-success small fw-semibold"><i class="bi bi-check-all me-1"></i>Strong overlap with your matched roles!</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  const bd = {{ chart_breakdown | tojson }};
+  const canvas = document.getElementById('scoreBreakdownChart');
+  if (canvas) {
+    new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: bd.labels.map(l => l.length > 14 ? l.slice(0, 14) + '…' : l),
+        datasets: [{
+          label: 'Section %',
+          data: bd.percentages,
+          backgroundColor: 'rgba(91, 92, 230, 0.78)',
+          borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { beginAtZero: true, max: 100, grid: { color: '#eef1f8' } },
+          y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+        }
+      }
+    });
+  }
+</script>
+{% endblock %}

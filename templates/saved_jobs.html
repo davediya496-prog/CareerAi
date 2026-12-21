@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Saved Jobs{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">Saved Jobs</h2>
+      <p class="text-muted-cai mb-0">Bookmarked roles persisted to your account across login sessions.</p>
+    </div>
+    <a href="{{ url_for('recommendations') }}" class="btn btn-cai-outline btn-sm">
+      <i class="bi bi-briefcase me-1"></i>Browse Recommendations
+    </a>
+  </div>
+
+  {% if saved_jobs %}
+  <div class="row g-4">
+    {% for job in saved_jobs %}
+    {% set app_info = applied_jobs_map.get(job.job_id) %}
+    <div class="col-lg-6">
+      <div class="cai-card cai-card-hover p-4 h-100 d-flex flex-column js-job-item">
+        <div class="d-flex align-items-start gap-3 mb-2">
+          <div class="company-avatar {% if not job.has_valid_url %}dataset-avatar{% endif %}">
+            {{ (job.company[:2] if job.company and 'Not Specified' not in job.company else 'IT')|upper }}
+          </div>
+          <div class="flex-grow-1">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <h5 class="fw-bold mb-0">{{ job.title }}</h5>
+              {% if job.match_percentage is not none %}
+              <span class="badge bg-primary text-white rounded-pill px-2 py-1 text-nowrap">{{ job.match_percentage|round(1) }}%</span>
+              {% endif %}
+            </div>
+            <div class="small text-muted-cai">{{ job.company }} · {{ job.category }}</div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 my-2">
+          <span class="job-meta-chip"><i class="bi bi-geo-alt"></i>{{ job.location }}</span>
+          <span class="job-meta-chip"><i class="bi bi-laptop"></i>{{ job.work_mode or 'Not Specified' }}</span>
+          <span class="job-meta-chip"><i class="bi bi-clock"></i>{{ job.job_type or 'Not Specified' }}</span>
+          <span class="job-meta-chip"><i class="bi bi-briefcase"></i>{{ job.experience_required }}</span>
+          {% if app_info %}
+          <span class="badge bg-info-subtle text-info-emphasis rounded-pill px-2 py-1">{{ app_info.status }}</span>
+          {% endif %}
+        </div>
+
+        <p class="small text-muted-cai mb-3 flex-grow-1">
+          {{ job.description[:220] }}{% if job.description|length > 220 %}...{% endif %}
+        </p>
+
+        {% if job.matching_skills %}
+        <div class="mb-2">
+          {% for sk in job.matching_skills[:5] %}
+          <span class="skill-tag skill-tag-match">{{ sk }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="small text-muted-cai mb-3">Saved {{ job.saved_at.strftime('%Y-%m-%d %H:%M') if job.saved_at else '' }}</div>
+
+        <div class="d-flex flex-wrap gap-2 mt-auto">
+          {% if job.has_valid_url and job.application_url %}
+          <form method="post" action="{{ url_for('apply_click', job_id=job.job_id) }}" target="_blank" class="js-apply-form flex-grow-1 m-0">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            {% if job.resume_id %}<input type="hidden" name="resume_id" value="{{ job.resume_id }}">{% endif %}
+            <button type="submit" class="btn btn-cai-primary btn-sm w-100">
+              <i class="bi bi-box-arrow-up-right me-1"></i>Apply Now
+            </button>
+          </form>
+          {% else %}
+          <button type="button" class="btn btn-secondary btn-sm flex-grow-1 rounded-3" disabled>
+            Application link unavailable
+          </button>
+          {% endif %}
+
+          <form method="post" action="{{ url_for('unsave_job', job_id=job.job_id) }}" class="m-0">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="next" value="{{ url_for('saved_jobs') }}">
+            <button type="submit" class="btn btn-outline-danger btn-sm rounded-3" data-confirm="Remove this job from your saved list?">
+              <i class="bi bi-trash me-1"></i>Remove
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="cai-card p-5 text-center">
+    <div class="cai-icon-box icon-lavender mx-auto mb-3" style="width: 60px; height: 60px; font-size: 1.6rem;">
+      <i class="bi bi-bookmark"></i>
+    </div>
+    <h5 class="fw-bold mb-2">No Saved Jobs Yet</h5>
+    <p class="text-muted-cai small mb-4">Click <strong>Save Job</strong> on any recommendation card to bookmark it for later review.</p>
+    <a href="{{ url_for('recommendations') }}" class="btn btn-cai-primary btn-sm">Explore Job Matches</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

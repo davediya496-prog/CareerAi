@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+  {% set admin_title = 'Admin Dashboard' %}
+  {% include "admin/_nav.html" %}
+
+  <div class="row g-3 g-md-4 mb-4">
+    <div class="col-sm-6 col-lg-3">
+      <div class="cai-card p-4">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="small text-muted-cai fw-semibold">Registered Users</div>
+            <div class="fs-2 fw-bold mt-1">{{ counts.users }}</div>
+          </div>
+          <div class="cai-icon-box icon-lavender"><i class="bi bi-people"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="cai-card p-4">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="small text-muted-cai fw-semibold">Resumes Uploaded</div>
+            <div class="fs-2 fw-bold mt-1">{{ counts.resumes }}</div>
+          </div>
+          <div class="cai-icon-box icon-blue"><i class="bi bi-file-earmark-arrow-up"></i></div>
+        </div>
+        <div class="small text-muted-cai mt-1">Avg score: <strong>{{ counts.avg_score }}/100</strong></div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="cai-card p-4">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="small text-muted-cai fw-semibold">Active Jobs in DB</div>
+            <div class="fs-2 fw-bold mt-1">{{ counts.jobs }}</div>
+          </div>
+          <div class="cai-icon-box icon-green"><i class="bi bi-briefcase"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="cai-card p-4">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="small text-muted-cai fw-semibold">ML Test Accuracy</div>
+            <div class="fs-2 fw-bold text-primary-cai mt-1">
+              {% if metrics %}{{ (metrics.accuracy * 100)|round(1) }}%{% else %}—{% endif %}
+            </div>
+          </div>
+          <div class="cai-icon-box icon-amber"><i class="bi bi-cpu"></i></div>
+        </div>
+        <div class="small text-muted-cai mt-1">{{ metrics.best_model_name if metrics else 'Not trained' }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="cai-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="fw-bold mb-0">Recent Resume Uploads</h5>
+          <a href="{{ url_for('admin_resumes') }}" class="btn btn-cai-outline btn-sm">View All</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table cai-table align-middle mb-0">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Resume</th>
+                <th>Category</th>
+                <th>Score</th>
+                <th class="text-end">Report</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in recent_resumes %}
+              <tr>
+                <td>
+                  <div class="fw-semibold small">{{ r.full_name }}</div>
+                  <div class="text-muted-cai" style="font-size: 0.78rem;">{{ r.email }}</div>
+                </td>
+                <td class="small">{{ r.original_filename }}</td>
+                <td><span class="badge bg-primary-subtle text-primary rounded-pill">{{ r.predicted_category or '—' }}</span></td>
+                <td class="fw-bold small">{% if r.overall_score is not none %}{{ r.overall_score|round(1) }}{% else %}—{% endif %}</td>
+                <td class="text-end">
+                  <a href="{{ url_for('analysis_results', resume_id=r.id) }}" class="btn btn-light border border-cai btn-sm rounded-3">Open</a>
+                </td>
+              </tr>
+              {% else %}
+              <tr><td colspan="5" class="text-center text-muted-cai py-4">No resumes uploaded yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="cai-card p-4 h-100">
+        <h5 class="fw-bold mb-3">Predicted Categories</h5>
+        {% if category_distribution %}
+        <div class="d-flex flex-column gap-2">
+          {% for row in category_distribution %}
+          <div class="d-flex justify-content-between align-items-center p-2 px-3 rounded-3 bg-soft-cai">
+            <span class="small fw-semibold">{{ row.predicted_category }}</span>
+            <span class="badge bg-primary rounded-pill">{{ row.cnt }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="small text-muted-cai mb-0">Category counts will appear once users analyze resumes.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

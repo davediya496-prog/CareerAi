@@ -1,0 +1,345 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">Welcome, {{ session.get('user_name', 'Candidate') }}</h2>
+      <p class="text-muted-cai mb-0">Your AI resume analytics, ATS score, job matches, saved bookmarks, and application activity.</p>
+    </div>
+    <a href="{{ url_for('upload') }}" class="btn btn-cai-primary">
+      <i class="bi bi-cloud-arrow-up me-2"></i>Upload New Resume
+    </a>
+  </div>
+
+  <!-- Summary KPI Cards -->
+  <div class="row g-3 g-md-4 mb-4">
+    <div class="col-sm-6 col-lg-3">
+      <div class="cai-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="small text-muted-cai fw-semibold">ATS Resume Score</div>
+            <div class="fs-2 fw-bold text-primary-cai mt-1">
+              {% if latest %}{{ latest.overall_score|round(1) }}{% else %}—{% endif %}
+            </div>
+          </div>
+          <div class="cai-icon-box icon-blue"><i class="bi bi-speedometer2"></i></div>
+        </div>
+        <div class="small text-muted-cai mt-2">
+          {% if latest %}{{ total_resumes }} resume(s) · Avg {{ avg_score }}/100{% else %}Upload to compute{% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+      <div class="cai-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-start">
+          <div class="pe-2">
+            <div class="small text-muted-cai fw-semibold">Predicted Career</div>
+            <div class="fs-5 fw-bold mt-2 text-dark">
+              {% if latest %}{{ latest.predicted_category }}{% else %}—{% endif %}
+            </div>
+          </div>
+          <div class="cai-icon-box icon-green"><i class="bi bi-cpu"></i></div>
+        </div>
+        <div class="small text-muted-cai mt-2">
+          {% if latest %}Confidence: <strong>{{ latest.prediction_confidence|round(1) }}%</strong>{% else %}ML classification pending{% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+      <div class="cai-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="small text-muted-cai fw-semibold">Saved Jobs</div>
+            <div class="fs-2 fw-bold mt-1">{{ saved_count }}</div>
+          </div>
+          <div class="cai-icon-box icon-lavender"><i class="bi bi-bookmark-fill"></i></div>
+        </div>
+        <div class="small mt-2"><a href="{{ url_for('saved_jobs') }}" class="text-primary-cai fw-semibold text-decoration-none">Manage bookmarks →</a></div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+      <div class="cai-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="small text-muted-cai fw-semibold">Application Activity</div>
+            <div class="fs-2 fw-bold text-success mt-1">{{ applications_count }}</div>
+          </div>
+          <div class="cai-icon-box icon-amber"><i class="bi bi-activity"></i></div>
+        </div>
+        <div class="small mt-2"><a href="{{ url_for('applications') }}" class="text-primary-cai fw-semibold text-decoration-none">Track status →</a></div>
+      </div>
+    </div>
+  </div>
+
+  {% if not latest %}
+  <div class="cai-card p-5 text-center">
+    <div class="cai-icon-box icon-lavender mx-auto mb-3" style="width: 64px; height: 64px; font-size: 1.8rem;">
+      <i class="bi bi-cloud-arrow-up"></i>
+    </div>
+    <h4 class="fw-bold mb-2">No Resumes Analyzed Yet</h4>
+    <p class="text-muted-cai mx-auto mb-4" style="max-width: 520px;">
+      Upload your PDF or DOCX resume to unlock your ATS compatibility score, ML career prediction, Explainable AI job recommendations, skill gap roadmap, and Resume Improvement Assistant.
+    </p>
+    <a href="{{ url_for('upload') }}" class="btn btn-cai-primary btn-lg">
+      <i class="bi bi-upload me-2"></i>Upload Your First Resume
+    </a>
+  </div>
+  {% else %}
+  <div class="row g-4 mb-4">
+    <!-- Recommended Jobs For You -->
+    <div class="col-lg-7">
+      <div class="cai-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h5 class="fw-bold mb-0">Recommended Jobs For You</h5>
+            <div class="small text-muted-cai">Multi-signal Explainable AI matches ranked high → low</div>
+          </div>
+          <a href="{{ url_for('recommendations', resume_id=latest.resume_id) }}" class="btn btn-cai-outline btn-sm">View All</a>
+        </div>
+
+        {% if top_recommendations %}
+        <div class="d-flex flex-column gap-3">
+          {% for job in top_recommendations %}
+          {% set is_saved = job.job_id in saved_job_ids %}
+          <div class="p-3 rounded-4 bg-soft-cai border border-cai js-job-item">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+              <div class="d-flex align-items-center gap-2">
+                <div class="company-avatar {% if not job.has_valid_url %}dataset-avatar{% endif %}" style="width: 38px; height: 38px; font-size: 0.85rem; border-radius: 10px;">
+                  {{ (job.company[:2] if job.company and 'Not Specified' not in job.company else 'IT')|upper }}
+                </div>
+                <div>
+                  <h6 class="fw-bold mb-0">{{ job.title }}</h6>
+                  <div class="small text-muted-cai">{{ job.company }} · {{ job.location }} · {{ job.job_type }}</div>
+                </div>
+              </div>
+              <span class="badge rounded-pill bg-primary text-white px-3 py-2 text-nowrap">{{ job.match_percentage|round(1) }}% Match</span>
+            </div>
+            <div class="progress cai-progress mt-2 mb-2">
+              <div class="progress-bar" style="width: {{ job.match_percentage }}%;"></div>
+            </div>
+            <div class="d-flex flex-wrap gap-1 mb-2">
+              {% for sk in job.matching_skills[:4] %}
+              <span class="skill-tag skill-tag-match"><i class="bi bi-check2"></i>{{ sk }}</span>
+              {% endfor %}
+              {% for sk in job.missing_skills[:2] %}
+              <span class="skill-tag skill-tag-missing"><i class="bi bi-plus"></i>{{ sk }}</span>
+              {% endfor %}
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-2">
+              {% if job.has_valid_url and job.application_url %}
+              <form method="post" action="{{ url_for('apply_click', job_id=job.job_id) }}" target="_blank" class="js-apply-form m-0">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="resume_id" value="{{ latest.resume_id }}">
+                <button type="submit" class="btn btn-cai-primary btn-sm py-1 px-3"><i class="bi bi-box-arrow-up-right me-1"></i>Apply Now</button>
+              </form>
+              {% else %}
+              <button type="button" class="btn btn-secondary btn-sm py-1 px-3 rounded-3" disabled>Application link unavailable</button>
+              {% endif %}
+              <form method="post" action="{{ url_for('unsave_job' if is_saved else 'save_job', job_id=job.job_id) }}" class="js-bookmark-form m-0">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="resume_id" value="{{ latest.resume_id }}">
+                <button type="submit" class="btn {{ 'btn-cai-primary' if is_saved else 'btn-cai-outline' }} btn-sm py-1 px-3">
+                  <i class="bi {{ 'bi-bookmark-fill' if is_saved else 'bi-bookmark' }} me-1"></i>{{ 'Saved' if is_saved else 'Save Job' }}
+                </button>
+              </form>
+              <a href="{{ url_for('skill_gap', resume_id=latest.resume_id, job_id=job.job_id) }}" class="btn btn-light border border-cai rounded-3 btn-sm py-1 px-3">Gap</a>
+              <span class="js-apply-status align-self-center"></span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-muted-cai mb-0">No matching job dataset entries found yet.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Right Column: Score Trend + Skill Gaps + Resume Improvement Assistant -->
+    <div class="col-lg-5 d-flex flex-column gap-4">
+      <div class="cai-card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <h5 class="fw-bold mb-0">Score Progression</h5>
+          <a href="{{ url_for('analysis_results', resume_id=latest.resume_id) }}" class="small text-primary-cai fw-semibold text-decoration-none">Full Report</a>
+        </div>
+        <p class="small text-muted-cai mb-3">Track how your ATS score evolves across uploads.</p>
+        <div class="chart-container-sm">
+          <canvas id="scoreTrendChart"></canvas>
+        </div>
+      </div>
+
+      <div class="cai-card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5 class="fw-bold mb-0">Skill Gap Overview</h5>
+          <a href="{{ url_for('skill_gap', resume_id=latest.resume_id) }}" class="small text-primary-cai fw-semibold text-decoration-none">Analyze Gaps</a>
+        </div>
+        <div class="small text-muted-cai mb-2">
+          Match vs target roles: <strong class="text-dark">{{ skill_gap_summary.skill_match_percentage|round(1) if skill_gap_summary else 0 }}%</strong>
+        </div>
+        {% if skill_gap_summary and skill_gap_summary.learning_priorities %}
+        <div class="d-flex flex-wrap">
+          {% for p in skill_gap_summary.learning_priorities[:8] %}
+          <span class="skill-tag skill-tag-missing">{{ p.skill }}</span>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="small text-muted-cai mb-0">Great coverage across your top matched roles!</p>
+        {% endif %}
+      </div>
+
+      <div class="cai-card p-4 flex-grow-1">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5 class="fw-bold mb-0">Resume Assistant</h5>
+          <a href="{{ url_for('analysis_results', resume_id=latest.resume_id) }}#assistant" class="small text-primary-cai fw-semibold text-decoration-none">All Tips</a>
+        </div>
+        {% if assistant_feedback %}
+        <div class="d-flex flex-column gap-2">
+          {% for tip in assistant_feedback[:3] %}
+          <div class="p-2 rounded-3 bg-soft-cai border border-cai small">
+            <div class="fw-bold text-dark"><i class="bi {{ tip.icon }} text-primary-cai me-1"></i>{{ tip.category }}</div>
+            <div class="text-muted-cai">{{ tip.summary }}</div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="small text-muted-cai mb-0">Upload a resume for tailored improvement tips.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Jobs & Application Activity Previews -->
+  <div class="row g-4 mb-4">
+    <div class="col-lg-6">
+      <div class="cai-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="fw-bold mb-0"><i class="bi bi-bookmark-fill text-primary-cai me-1"></i>Saved Jobs</h5>
+          <a href="{{ url_for('saved_jobs') }}" class="small text-primary-cai fw-semibold text-decoration-none">View All ({{ saved_count }})</a>
+        </div>
+        {% if saved_jobs_preview %}
+        <div class="d-flex flex-column gap-2">
+          {% for sj in saved_jobs_preview %}
+          <div class="p-2 px-3 rounded-3 bg-soft-cai border border-cai d-flex justify-content-between align-items-center gap-2">
+            <div>
+              <div class="fw-semibold small">{{ sj.title }}</div>
+              <div class="text-muted-cai" style="font-size: 0.78rem;">{{ sj.company }} · {{ sj.location }}</div>
+            </div>
+            <span class="badge bg-light text-dark border border-cai rounded-pill">{{ sj.job_type }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="small text-muted-cai mb-0">No bookmarked jobs yet. Click <strong>Save Job</strong> on any recommendation card.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="cai-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="fw-bold mb-0"><i class="bi bi-activity text-primary-cai me-1"></i>Application Activity</h5>
+          <a href="{{ url_for('applications') }}" class="small text-primary-cai fw-semibold text-decoration-none">Manage ({{ applications_count }})</a>
+        </div>
+        {% if applications_preview %}
+        <div class="d-flex flex-column gap-2">
+          {% for ap in applications_preview %}
+          <div class="p-2 px-3 rounded-3 bg-soft-cai border border-cai d-flex justify-content-between align-items-center gap-2">
+            <div>
+              <div class="fw-semibold small">{{ ap.title }}</div>
+              <div class="text-muted-cai" style="font-size: 0.78rem;">{{ ap.company }} · {{ ap.applied_at.strftime('%Y-%m-%d') if ap.applied_at else '' }}</div>
+            </div>
+            <span class="badge bg-info-subtle text-info-emphasis rounded-pill">{{ ap.status }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="small text-muted-cai mb-0">No application activity recorded yet. Opening a verified <strong>Apply Now</strong> link logs it here.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Analysis History -->
+  <div class="cai-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-bold mb-0">Recent Analysis History</h5>
+      <a href="{{ url_for('history') }}" class="btn btn-cai-outline btn-sm">View Full History</a>
+    </div>
+    <div class="table-responsive">
+      <table class="table cai-table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Resume File</th>
+            <th>Predicted Category</th>
+            <th>Score</th>
+            <th>Skills</th>
+            <th>Top Match</th>
+            <th>Date</th>
+            <th class="text-end">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in recent_history %}
+          <tr>
+            <td class="fw-semibold">
+              <i class="bi bi-file-earmark-{{ 'pdf text-danger' if item.file_type == 'pdf' else 'word text-primary' }} me-1"></i>
+              {{ item.original_filename }}
+            </td>
+            <td><span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1">{{ item.predicted_category }}</span></td>
+            <td class="fw-bold">{{ item.overall_score|round(1) }}/100</td>
+            <td>{{ item.skills_count }}</td>
+            <td>{% if item.top_match_percentage %}{{ item.top_match_percentage|round(1) }}%{% else %}—{% endif %}</td>
+            <td class="small text-muted-cai">{{ item.created_at.strftime('%Y-%m-%d %H:%M') if item.created_at else '' }}</td>
+            <td class="text-end">
+              <a href="{{ url_for('analysis_results', resume_id=item.resume_id) }}" class="btn btn-cai-outline btn-sm">View Report</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if latest %}
+<script>
+  const trendData = {{ chart_trend | tojson }};
+  const ctx = document.getElementById('scoreTrendChart');
+  if (ctx) {
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: trendData.labels,
+        datasets: [{
+          label: 'Resume Score',
+          data: trendData.scores,
+          borderColor: '#5b5ce6',
+          backgroundColor: 'rgba(91, 92, 230, 0.12)',
+          borderWidth: 3,
+          pointBackgroundColor: '#5b5ce6',
+          pointRadius: 5,
+          tension: 0.35,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, max: 100, grid: { color: '#eef1f8' } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+  }
+</script>
+{% endif %}
+{% endblock %}

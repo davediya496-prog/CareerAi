@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+{% block title %}Recommended Jobs For You{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+  <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+    <div>
+      <span class="cai-pill mb-2"><i class="bi bi-stars"></i> Explainable AI Matching</span>
+      <h2 class="fw-bold mb-1">Recommended Jobs For You</h2>
+      <p class="text-muted-cai mb-0">
+        Multi-signal ranking: <strong>TF-IDF (35%)</strong> · <strong>Skills (35%)</strong> · <strong>Title/Category (15%)</strong> · <strong>Experience (10%)</strong> · <strong>Education (5%)</strong>.
+      </p>
+    </div>
+    {% if user_resumes %}
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <form class="d-flex align-items-center gap-2" method="get" onchange="if(this.resumeSelect.value){ window.location='/recommendations/' + this.resumeSelect.value; }">
+        <label class="small text-muted-cai fw-semibold text-nowrap">Resume:</label>
+        <select name="resumeSelect" class="form-select form-select-sm" style="min-width: 210px;">
+          {% for r in user_resumes %}
+          <option value="{{ r.id }}" {% if resume and r.id == resume.id %}selected{% endif %}>{{ r.original_filename }}</option>
+          {% endfor %}
+        </select>
+      </form>
+      {% if resume %}
+      <a href="{{ url_for('recommendations', resume_id=resume.id, refresh=1) }}" class="btn btn-cai-outline btn-sm" title="Re-run AI matching against latest database jobs">
+        <i class="bi bi-arrow-clockwise me-1"></i>Refresh Matches
+      </a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="alert alert-info rounded-4 border-0 shadow-sm small mb-4">
+    <i class="bi bi-info-circle-fill me-2"></i>
+    <strong>Data Transparency Notice:</strong> Recommendations combine curated public Hugging Face job profile datasets (no external apply link) with clearly labeled <em>Sample Role Profiles</em> linking strictly to verified official company career portals. Always verify live vacancies on the employer's official site before applying. Clicking <strong>Apply Now</strong> records the role as <em>Interested</em>—it does <strong>not</strong> mark an application as submitted.
+  </div>
+
+  {% if not resume %}
+  <div class="cai-card p-5 text-center">
+    <div class="cai-icon-box icon-lavender mx-auto mb-3" style="width: 60px; height: 60px; font-size: 1.7rem;">
+      <i class="bi bi-briefcase"></i>
+    </div>
+    <h5 class="fw-bold mb-2">Upload a Resume First</h5>
+    <p class="text-muted-cai mb-4">We automatically match your resume against our database after analysis—no need to upload twice.</p>
+    <a href="{{ url_for('upload') }}" class="btn btn-cai-primary">Upload Resume</a>
+  </div>
+  {% else %}
+
+  <!-- Search, Filter & Sort Bar -->
+  <div class="cai-card p-3 p-md-4 mb-4">
+    <form method="get" action="{{ url_for('recommendations', resume_id=resume.id) }}" class="row g-2 align-items-end">
+      <div class="col-md-6 col-lg-3">
+        <label class="form-label small fw-semibold text-muted-cai mb-1">Search Title / Company / Skills</label>
+        <input type="text" name="q" value="{{ search_query }}" class="form-control form-control-sm" placeholder="e.g., Python, Google, Flask...">
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <label class="form-label small fw-semibold text-muted-cai mb-1">Location</label>
+        <select name="location" class="form-select form-select-sm">
+          <option value="">All Locations</option>
+          {% for loc in locations %}
+          <option value="{{ loc }}" {% if selected_location == loc %}selected{% endif %}>{{ loc }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <label class="form-label small fw-semibold text-muted-cai mb-1">Job Type</label>
+        <select name="job_type" class="form-select form-select-sm">
+          <option value="">All Types</option>
+          {% for jt in job_types %}
+          <option value="{{ jt }}" {% if selected_job_type == jt %}selected{% endif %}>{{ jt }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <label class="form-label small fw-semibold text-muted-cai mb-1">Required Skill</label>
+        <input type="text" name="skill" value="{{ selected_skill }}" class="form-control form-control-sm" placeholder="e.g., Docker">
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <label class="form-label small fw-semibold text-muted-cai mb-1">Sort By</label>
+        <select name="sort" class="form-select form-select-sm">
+          <option value="match_desc" {% if sort_by == 'match_desc' %}selected{% endif %}>Match % (High → Low)</option>
+          <option value="match_asc" {% if sort_by == 'match_asc' %}selected{% endif %}>Match % (Low → High)</option>
+          <option value="title_asc" {% if sort_by == 'title_asc' %}selected{% endif %}>Job Title (A → Z)</option>
+          <option value="title_desc" {% if sort_by == 'title_desc' %}selected{% endif %}>Job Title (Z → A)</option>
+        </select>
+      </div>
+      <div class="col-md-4 col-lg-1 d-flex gap-1">
+        <button type="submit" class="btn btn-cai-primary btn-sm flex-grow-1" title="Apply Filters"><i class="bi bi-funnel"></i></button>
+        <a href="{{ url_for('recommendations', resume_id=resume.id) }}" class="btn btn-light border border-cai btn-sm rounded-3" title="Reset Filters"><i class="bi bi-x-lg"></i></a>
+      </div>
+    </form>
+    <div class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top border-cai small text-muted-cai">
+      <span>Showing <strong class="text-dark">{{ recommendations|length }}</strong> of {{ total_unfiltered }} matched roles for <strong>{{ resume.original_filename }}</strong></span>
+      <div class="d-flex gap-3">
+        <a href="{{ url_for('saved_jobs') }}" class="text-primary-cai fw-semibold text-decoration-none"><i class="bi bi-bookmark-fill me-1"></i>Saved Jobs ({{ saved_job_ids|length }})</a>
+        <a href="{{ url_for('applications') }}" class="text-primary-cai fw-semibold text-decoration-none"><i class="bi bi-activity me-1"></i>Application Activity</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex flex-column gap-4">
+    {% for job in recommendations %}
+    {% set is_saved = job.job_id in saved_job_ids %}
+    {% set app_info = applied_jobs_map.get(job.job_id) %}
+    {% set is_sample_portal = 'Sample Role Profile' in (job.source or '') %}
+    {% set expl = job.match_explanation or {} %}
+    <div class="cai-card cai-card-hover p-4 js-job-item">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-8">
+          <!-- Header with company monogram avatar -->
+          <div class="d-flex align-items-start gap-3 mb-2">
+            <div class="company-avatar {% if not job.has_valid_url %}dataset-avatar{% endif %}">
+              {{ (job.company[:2] if job.company and 'Not Specified' not in job.company else 'IT')|upper }}
+            </div>
+            <div class="flex-grow-1 min-w-0">
+              <div class="d-flex flex-wrap align-items-center gap-1 mb-1">
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1">#{{ job.rank_position }}</span>
+                <span class="badge bg-light text-dark border border-cai rounded-pill px-2 py-1">{{ job.category }}</span>
+                {% if is_sample_portal %}
+                <span class="badge bg-success-subtle text-success rounded-pill px-2 py-1"><i class="bi bi-patch-check me-1"></i>Sample Role · Official Portal</span>
+                {% else %}
+                <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-1">Public Dataset Profile</span>
+                {% endif %}
+                <span class="js-apply-status">
+                  {% if app_info %}
+                  <span class="badge bg-info-subtle text-info-emphasis rounded-pill px-2 py-1">
+                    <i class="bi bi-activity me-1"></i>{{ app_info.status }}
+                  </span>
+                  {% endif %}
+                </span>
+              </div>
+              <h4 class="fw-bold mb-0">{{ job.title }}</h4>
+              <div class="small text-muted-cai fw-medium">{{ job.company }}</div>
+            </div>
+          </div>
+
+          <!-- Metadata chips -->
+          <div class="d-flex flex-wrap gap-2 my-3">
+            <span class="job-meta-chip"><i class="bi bi-geo-alt"></i>{{ job.location }}</span>
+            <span class="job-meta-chip"><i class="bi bi-laptop"></i>{{ job.work_mode or 'Not Specified' }}</span>
+            <span class="job-meta-chip"><i class="bi bi-clock"></i>{{ job.job_type or 'Not Specified' }}</span>
+            <span class="job-meta-chip"><i class="bi bi-briefcase"></i>Exp: {{ job.experience_required }}</span>
+            {% if job.salary_range %}
+            <span class="job-meta-chip text-success"><i class="bi bi-cash-stack"></i>{{ job.salary_range }}</span>
+            {% endif %}
+          </div>
+
+          <p class="small text-muted-cai mb-3">
+            {{ job.description[:340] }}{% if job.description|length > 340 %}...{% endif %}
+          </p>
+
+          <!-- Required, Matched, Missing Skills -->
+          <div class="mb-2">
+            <span class="small fw-semibold text-success me-1"><i class="bi bi-check-circle me-1"></i>Matched Skills ({{ job.matching_skills|length }}):</span>
+            {% for sk in job.matching_skills %}
+            <span class="skill-tag skill-tag-match"><i class="bi bi-check2"></i>{{ sk }}</span>
+            {% else %}
+            <span class="small text-muted-cai">None directly matched from required list</span>
+            {% endfor %}
+          </div>
+          <div class="mb-3">
+            <span class="small fw-semibold text-danger me-1"><i class="bi bi-exclamation-circle me-1"></i>Missing Skills ({{ job.missing_skills|length }}):</span>
+            {% for sk in job.missing_skills %}
+            <span class="skill-tag skill-tag-missing"><i class="bi bi-plus"></i>{{ sk }}</span>
+            {% else %}
+            <span class="small text-success fw-semibold">Full skill coverage!</span>
+            {% endfor %}
+          </div>
+
+          <!-- Explainable AI Collapsible Toggle -->
+          <button class="btn btn-light border border-cai btn-sm rounded-pill px-3 fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#explain-{{ job.job_id }}" aria-expanded="false">
+            <i class="bi bi-lightbulb text-primary-cai me-1"></i>Why this job is recommended (Explainable AI)
+          </button>
+          <div class="collapse mt-3" id="explain-{{ job.job_id }}">
+            <div class="explain-panel p-3 small">
+              {% if expl.why_recommended %}
+              <p class="mb-2 fw-medium text-dark">{{ expl.why_recommended }}</p>
+              {% endif %}
+              {% if expl.formula_summary %}
+              <div class="mb-2 text-muted-cai"><strong>Score Formula:</strong> <code>{{ expl.formula_summary }}</code></div>
+              {% endif %}
+              {% if expl.score_components %}
+              <div class="row g-2 mb-2">
+                {% for k, comp in expl.score_components.items() %}
+                {% set cpct = (comp.score / comp.max * 100) if comp.max > 0 else 0 %}
+                <div class="col-md-6">
+                  <div class="d-flex justify-content-between">
+                    <span>{{ comp.label }}</span>
+                    <strong>{{ comp.score|round(1) }} / {{ comp.max|round(0)|int }}</strong>
+                  </div>
+                  <div class="progress cai-progress" style="height: 6px;">
+                    <div class="progress-bar" style="width: {{ cpct }}%;"></div>
+                  </div>
+                </div>
+                {% endfor %}
+              </div>
+              {% endif %}
+              <div class="text-muted-cai">
+                {% if expl.title_alignment_note %}<div><strong>Role Fit:</strong> {{ expl.title_alignment_note }}</div>{% endif %}
+                {% if expl.experience_fit %}<div><strong>Experience Fit:</strong> {{ expl.experience_fit }}</div>{% endif %}
+                {% if expl.education_fit %}<div><strong>Qualification Fit:</strong> {{ expl.education_fit }}</div>{% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Match Score & Action Column -->
+        <div class="col-lg-4">
+          <div class="p-3 rounded-4 bg-soft-cai border border-cai">
+            <div class="text-center mb-3">
+              <div class="small text-muted-cai fw-semibold text-uppercase">AI Match Score</div>
+              <div class="fs-1 fw-bold text-primary-cai lh-1 my-1">{{ job.match_percentage|round(1) }}%</div>
+              <div class="progress cai-progress mt-2">
+                <div class="progress-bar" style="width: {{ job.match_percentage }}%;"></div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between small mb-1">
+              <span class="text-muted-cai">Raw TF-IDF Cosine</span>
+              <strong>{{ job.tfidf_similarity_pct }}%</strong>
+            </div>
+            <div class="d-flex justify-content-between small mb-3">
+              <span class="text-muted-cai">Skill Overlap</span>
+              <strong>{{ job.skill_overlap_score|round(1) }}%</strong>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex flex-column gap-2">
+              {% if job.has_valid_url and job.application_url %}
+              <form method="post" action="{{ url_for('apply_click', job_id=job.job_id) }}" target="_blank" class="js-apply-form m-0">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="resume_id" value="{{ resume.id }}">
+                <button type="submit" class="btn btn-cai-primary btn-sm w-100">
+                  <i class="bi bi-box-arrow-up-right me-1"></i>Apply Now (Official Portal)
+                </button>
+              </form>
+              {% else %}
+              <button type="button" class="btn btn-secondary btn-sm w-100 rounded-3" disabled title="No verified external application URL exists for this public dataset entry.">
+                <i class="bi bi-link-45deg me-1"></i>Application link unavailable
+              </button>
+              {% endif %}
+
+              <form method="post" action="{{ url_for('unsave_job' if is_saved else 'save_job', job_id=job.job_id) }}" class="js-bookmark-form m-0">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="resume_id" value="{{ resume.id }}">
+                <input type="hidden" name="next" value="{{ request.full_path }}">
+                <button type="submit" class="btn {{ 'btn-cai-primary' if is_saved else 'btn-cai-outline' }} btn-sm w-100">
+                  <i class="bi {{ 'bi-bookmark-fill' if is_saved else 'bi-bookmark' }} me-1"></i>{{ 'Saved' if is_saved else 'Save Job' }}
+                </button>
+              </form>
+
+              <a href="{{ url_for('skill_gap', resume_id=resume.id, job_id=job.job_id) }}" class="btn btn-light border border-cai rounded-3 btn-sm w-100">
+                <i class="bi bi-bar-chart-steps me-1"></i>Analyze Skill Gap
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div class="cai-card p-5 text-center">
+      <div class="cai-icon-box icon-amber mx-auto mb-3"><i class="bi bi-search"></i></div>
+      <h5 class="fw-bold mb-1">No Matching Jobs Found</h5>
+      <p class="text-muted-cai small mb-3">Try clearing one or more filters or searching with broader keywords.</p>
+      <a href="{{ url_for('recommendations', resume_id=resume.id) }}" class="btn btn-cai-outline btn-sm">Reset All Filters</a>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

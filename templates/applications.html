@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Application Activity{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">Application Activity</h2>
+      <p class="text-muted-cai mb-0">Track external career links you opened and manually update your application status.</p>
+    </div>
+    <a href="{{ url_for('recommendations') }}" class="btn btn-cai-outline btn-sm">
+      <i class="bi bi-briefcase me-1"></i>Find More Jobs
+    </a>
+  </div>
+
+  <div class="alert alert-warning rounded-4 border-0 shadow-sm small mb-4">
+    <i class="bi bi-info-circle-fill me-2"></i>
+    <strong>Important:</strong> Opening an external <em>Apply Now</em> link only logs the role as <strong>Interested</strong>—CareerAI <strong>never</strong> automatically marks an application as submitted. Update the status to <em>Applied</em>, <em>Interview</em>, or <em>Rejected</em> manually after you submit on the employer's portal.
+  </div>
+
+  <!-- Status KPI Pills / Filter -->
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    <a href="{{ url_for('applications') }}" class="btn btn-sm rounded-pill {% if not status_filter %}btn-cai-primary{% else %}btn-cai-outline{% endif %}">
+      All ({{ total_count }})
+    </a>
+    {% for st in allowed_statuses %}
+    <a href="{{ url_for('applications', status=st) }}" class="btn btn-sm rounded-pill {% if status_filter == st %}btn-cai-primary{% else %}btn-cai-outline{% endif %}">
+      {{ st }} ({{ status_counts.get(st, 0) }})
+    </a>
+    {% endfor %}
+  </div>
+
+  <div class="cai-card p-4">
+    {% if applications %}
+    <div class="table-responsive">
+      <table class="table cai-table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Role & Company</th>
+            <th>AI Match</th>
+            <th>Activity Date</th>
+            <th>Manual Status & Notes</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for app_item in applications %}
+          <tr>
+            <td>
+              <div class="fw-bold">{{ app_item.title }}</div>
+              <div class="small text-muted-cai">{{ app_item.company }} · {{ app_item.location }}</div>
+              <div class="mt-1">
+                {% if app_item.application_type == 'apply_click' %}
+                <span class="badge bg-info-subtle text-info-emphasis rounded-pill"><i class="bi bi-box-arrow-up-right me-1"></i>External Portal Link Opened</span>
+                {% else %}
+                <span class="badge bg-light text-dark border border-cai rounded-pill">{{ app_item.application_type }}</span>
+                {% endif %}
+              </div>
+            </td>
+            <td>
+              {% if app_item.match_percentage is not none %}
+              <span class="fw-bold text-primary-cai">{{ app_item.match_percentage|round(1) }}%</span>
+              {% else %}—{% endif %}
+            </td>
+            <td class="small text-muted-cai text-nowrap">
+              {{ app_item.applied_at.strftime('%Y-%m-%d %H:%M') if app_item.applied_at else '' }}
+            </td>
+            <td style="min-width: 280px;">
+              <form method="post" action="{{ url_for('update_application_status', app_id=app_item.id) }}" class="d-flex flex-column gap-2">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="d-flex gap-2">
+                  <select name="status" class="form-select form-select-sm">
+                    {% for st in allowed_statuses %}
+                    <option value="{{ st }}" {% if app_item.status == st %}selected{% endif %}>{{ st }}</option>
+                    {% endfor %}
+                  </select>
+                  <button type="submit" class="btn btn-cai-primary btn-sm text-nowrap">Update</button>
+                </div>
+                <input type="text" name="notes" value="{{ app_item.notes or '' }}" class="form-control form-control-sm" placeholder="Optional personal notes...">
+              </form>
+            </td>
+            <td class="text-end text-nowrap">
+              {% if app_item.has_valid_url and app_item.application_url %}
+              <a href="{{ app_item.application_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-cai-outline btn-sm me-1" title="Re-open official careers page">
+                <i class="bi bi-box-arrow-up-right"></i>
+              </a>
+              {% endif %}
+              <form method="post" action="{{ url_for('delete_application', app_id=app_item.id) }}" class="d-inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-outline-danger btn-sm rounded-3" data-confirm="Remove this activity record?">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+      <div class="cai-icon-box icon-lavender mx-auto mb-3" style="width: 58px; height: 58px; font-size: 1.5rem;">
+        <i class="bi bi-activity"></i>
+      </div>
+      <h5 class="fw-bold mb-1">No Application Activity Yet</h5>
+      <p class="text-muted-cai small mb-3">When you click <strong>Apply Now</strong> on a recommended job with a verified official portal link, it will appear here for tracking.</p>
+      <a href="{{ url_for('recommendations') }}" class="btn btn-cai-primary btn-sm">View Recommended Jobs</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

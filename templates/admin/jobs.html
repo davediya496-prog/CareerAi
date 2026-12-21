@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Admin — Jobs Dataset{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+  {% set admin_title = 'Manage Job Dataset Entries' %}
+  {% include "admin/_nav.html" %}
+
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="cai-card p-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-plus-circle text-primary-cai me-1"></i>Add Job Entry</h5>
+        <form method="post" action="{{ url_for('admin_jobs') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Job Title *</label>
+            <input type="text" name="title" class="form-control form-control-sm" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Category *</label>
+            <input type="text" name="category" class="form-control form-control-sm" value="Software Engineer" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Company</label>
+            <input type="text" name="company" class="form-control form-control-sm" value="Not Specified">
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-6">
+              <label class="form-label small fw-semibold">Location</label>
+              <input type="text" name="location" class="form-control form-control-sm" value="Remote / Any">
+            </div>
+            <div class="col-6">
+              <label class="form-label small fw-semibold">Experience</label>
+              <input type="text" name="experience_required" class="form-control form-control-sm" placeholder="e.g., 1-3 years">
+            </div>
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-6">
+              <label class="form-label small fw-semibold">Work Mode</label>
+              <select name="work_mode" class="form-select form-select-sm">
+                <option value="Not Specified">Not Specified</option>
+                <option value="Remote">Remote</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="On-site">On-site</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label small fw-semibold">Job Type</label>
+              <select name="job_type" class="form-select form-select-sm">
+                <option value="Full-time">Full-time</option>
+                <option value="Internship">Internship</option>
+                <option value="Contract">Contract</option>
+                <option value="Part-time">Part-time</option>
+                <option value="Not Specified">Not Specified</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Salary Range (optional)</label>
+            <input type="text" name="salary_range" class="form-control form-control-sm" placeholder="Leave blank if unavailable">
+          </div>
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Official Application URL (optional)</label>
+            <input type="url" name="application_url" class="form-control form-control-sm" placeholder="https://company.com/careers">
+          </div>
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Required Skills (comma-separated)</label>
+            <input type="text" name="required_skills" class="form-control form-control-sm" placeholder="Python, Flask, SQL, Docker">
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Description *</label>
+            <textarea name="description" class="form-control form-control-sm" rows="4" required placeholder="Describe responsibilities and technical requirements..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-cai-primary w-100 btn-sm">Add Job to Database</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="cai-card p-4">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+          <h5 class="fw-bold mb-0">Dataset Jobs ({{ total_jobs }} total)</h5>
+          <form method="get" action="{{ url_for('admin_jobs') }}" class="d-flex gap-2">
+            <input type="text" name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="Search title or skill...">
+            <button type="submit" class="btn btn-cai-outline btn-sm">Search</button>
+          </form>
+        </div>
+        <div class="table-responsive" style="max-height: 540px;">
+          <table class="table cai-table align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Title & Company</th>
+                <th>Category</th>
+                <th>Skills</th>
+                <th class="text-end">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for j in jobs %}
+              <tr>
+                <td>
+                  <div class="fw-semibold small">{{ j.title }}</div>
+                  <div class="text-muted-cai" style="font-size: 0.78rem;">{{ j.company }} · {{ j.experience_required }}</div>
+                </td>
+                <td><span class="badge bg-primary-subtle text-primary rounded-pill">{{ j.category }}</span></td>
+                <td class="small text-muted-cai">{{ j.required_skills[:85] }}{% if j.required_skills|length > 85 %}...{% endif %}</td>
+                <td class="text-end">
+                  <form method="post" action="{{ url_for('admin_delete_job', job_id=j.id) }}" class="d-inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-3" data-confirm="Remove this job entry from MySQL?">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </form>
+                </td>
+              </tr>
+              {% else %}
+              <tr><td colspan="4" class="text-center text-muted-cai py-4">No job entries found.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

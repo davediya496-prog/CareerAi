@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Admin — Dataset Statistics{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+  {% set admin_title = 'Dataset Statistics & Provenance' %}
+  {% include "admin/_nav.html" %}
+
+  {% if manifest and manifest.datasets %}
+  <div class="row g-4 mb-4">
+    {% for key, ds in manifest.datasets.items() %}
+    <div class="col-md-4">
+      <div class="cai-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5 class="fw-bold text-capitalize mb-0">{{ key }} Dataset</h5>
+          <span class="badge {% if ds.get('status') == 'missing' %}bg-danger-subtle text-danger{% else %}bg-success-subtle text-success{% endif %} rounded-pill">
+            {{ ds.get('status', 'ready')|upper }}
+          </span>
+        </div>
+        <div class="fs-2 fw-bold text-primary-cai mb-2">{{ ds.rows }} <span class="fs-6 text-muted-cai fw-normal">records</span></div>
+        <div class="small text-muted-cai mb-1"><strong>File:</strong> <code>{{ ds.file }}</code></div>
+        <div class="small text-muted-cai mb-1"><strong>Source:</strong> {{ ds.source or '—' }}</div>
+        <div class="small text-muted-cai mb-1"><strong>License:</strong> {{ ds.license or '—' }}</div>
+        {% if ds.sha256 %}
+        <div class="small text-muted-cai text-truncate"><strong>SHA-256:</strong> <code>{{ ds.sha256[:18] }}...</code></div>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="alert alert-warning rounded-4 border-0 mb-4">
+    Dataset manifest not found. Run <code>python scripts/prepare_dataset.py</code> to generate dataset statistics.
+  </div>
+  {% endif %}
+
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="cai-card p-4 h-100">
+        <h5 class="fw-bold mb-3">Jobs Distribution in MySQL</h5>
+        <div class="table-responsive">
+          <table class="table cai-table align-middle mb-0">
+            <thead>
+              <tr><th>Category</th><th class="text-end">Count</th></tr>
+            </thead>
+            <tbody>
+              {% for jc in job_cats %}
+              <tr>
+                <td class="fw-semibold small">{{ jc.category }}</td>
+                <td class="text-end"><span class="badge bg-primary-subtle text-primary rounded-pill">{{ jc.cnt }}</span></td>
+              </tr>
+              {% else %}
+              <tr><td colspan="2" class="text-center text-muted-cai py-3">No jobs loaded in database.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="cai-card p-4 h-100">
+        <h5 class="fw-bold mb-3">Resume Dataset Category Distribution</h5>
+        {% set res_dist = manifest.get('datasets', {}).get('resumes', {}).get('category_distribution', {}) %}
+        {% if res_dist %}
+        <div class="chart-container" style="height: 360px;">
+          <canvas id="datasetDistChart"></canvas>
+        </div>
+        {% else %}
+        <p class="text-muted-cai small mb-0">No resume dataset distribution available yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% set res_dist = manifest.get('datasets', {}).get('resumes', {}).get('category_distribution', {}) %}
+{% if res_dist %}
+<script>
+  const distObj = {{ res_dist | tojson }};
+  const labels = Object.keys(distObj);
+  const values = Object.values(distObj);
+  const el = document.getElementById('datasetDistChart');
+  if (el) {
+    new Chart(el, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Resumes',
+          data: values,
+          backgroundColor: 'rgba(91, 92, 230, 0.78)',
+          borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { beginAtZero: true, grid: { color: '#eef1f8' } },
+          y: { grid: { display: false }, ticks: { font: { size: 10 } } }
+        }
+      }
+    });
+  }
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,43 @@
+<div class="mb-4">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+    <div>
+      <span class="cai-pill mb-1"><i class="bi bi-shield-lock-fill"></i> Administrator Console</span>
+      <h2 class="fw-bold mb-0">{% block admin_heading %}{{ admin_title or 'Admin Dashboard' }}{% endblock %}</h2>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-cai-outline btn-sm">
+      <i class="bi bi-arrow-left me-1"></i>Back to User View
+    </a>
+  </div>
+  <ul class="nav nav-pills admin-subnav gap-1 flex-wrap p-2 bg-white border border-cai rounded-4 shadow-sm">
+    <li class="nav-item">
+      <a class="nav-link {% if request.endpoint == 'admin_dashboard' %}active{% endif %}" href="{{ url_for('admin_dashboard') }}">
+        <i class="bi bi-speedometer2 me-1"></i>Overview
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link {% if request.endpoint == 'admin_users' %}active{% endif %}" href="{{ url_for('admin_users') }}">
+        <i class="bi bi-people me-1"></i>Users
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link {% if request.endpoint == 'admin_resumes' %}active{% endif %}" href="{{ url_for('admin_resumes') }}">
+        <i class="bi bi-file-earmark-text me-1"></i>Resumes
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link {% if request.endpoint == 'admin_jobs' %}active{% endif %}" href="{{ url_for('admin_jobs') }}">
+        <i class="bi bi-briefcase me-1"></i>Jobs Dataset
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link {% if request.endpoint == 'admin_datasets' %}active{% endif %}" href="{{ url_for('admin_datasets') }}">
+        <i class="bi bi-database me-1"></i>Dataset Stats
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link {% if request.endpoint == 'admin_metrics' %}active{% endif %}" href="{{ url_for('admin_metrics') }}">
+        <i class="bi bi-graph-up me-1"></i>Model Metrics
+      </a>
+    </li>
+  </ul>
+</div>

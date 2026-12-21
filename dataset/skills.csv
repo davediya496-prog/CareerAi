@@ -1,0 +1,493 @@
+skill_name,normalized_skill,category,source
+Python,python,Programming Languages,CareerAI Tech Taxonomy
+Java,java,Programming Languages,CareerAI Tech Taxonomy
+JavaScript,javascript,Programming Languages,CareerAI Tech Taxonomy
+TypeScript,typescript,Programming Languages,CareerAI Tech Taxonomy
+C,c,Programming Languages,CareerAI Tech Taxonomy
+C++,c++,Programming Languages,CareerAI Tech Taxonomy
+C#,c#,Programming Languages,CareerAI Tech Taxonomy
+Go,go,Programming Languages,CareerAI Tech Taxonomy
+Rust,rust,Programming Languages,CareerAI Tech Taxonomy
+Ruby,ruby,Programming Languages,CareerAI Tech Taxonomy
+PHP,php,Programming Languages,CareerAI Tech Taxonomy
+Swift,swift,Programming Languages,CareerAI Tech Taxonomy
+Kotlin,kotlin,Programming Languages,CareerAI Tech Taxonomy
+Scala,scala,Programming Languages,CareerAI Tech Taxonomy
+R,r,Programming Languages,CareerAI Tech Taxonomy
+MATLAB,matlab,Programming Languages,CareerAI Tech Taxonomy
+Perl,perl,Programming Languages,CareerAI Tech Taxonomy
+Shell Scripting,shell scripting,Programming Languages,CareerAI Tech Taxonomy
+Bash,bash,Programming Languages,CareerAI Tech Taxonomy
+PowerShell,powershell,Programming Languages,CareerAI Tech Taxonomy
+Dart,dart,Programming Languages,CareerAI Tech Taxonomy
+Objective-C,objective-c,Programming Languages,CareerAI Tech Taxonomy
+Groovy,groovy,Programming Languages,CareerAI Tech Taxonomy
+Solidity,solidity,Programming Languages,CareerAI Tech Taxonomy
+SQL,sql,Programming Languages,CareerAI Tech Taxonomy
+PL/SQL,pl/sql,Programming Languages,CareerAI Tech Taxonomy
+T-SQL,t-sql,Programming Languages,CareerAI Tech Taxonomy
+HTML,html,Web & Frameworks,CareerAI Tech Taxonomy
+CSS,css,Web & Frameworks,CareerAI Tech Taxonomy
+Sass,sass,Web & Frameworks,CareerAI Tech Taxonomy
+Bootstrap,bootstrap,Web & Frameworks,CareerAI Tech Taxonomy
+Tailwind CSS,tailwind css,Web & Frameworks,CareerAI Tech Taxonomy
+jQuery,jquery,Web & Frameworks,CareerAI Tech Taxonomy
+React,react,Web & Frameworks,CareerAI Tech Taxonomy
+Angular,angular,Web & Frameworks,CareerAI Tech Taxonomy
+Vue.js,vue.js,Web & Frameworks,CareerAI Tech Taxonomy
+Next.js,next.js,Web & Frameworks,CareerAI Tech Taxonomy
+Node.js,node.js,Web & Frameworks,CareerAI Tech Taxonomy
+Express.js,express.js,Web & Frameworks,CareerAI Tech Taxonomy
+Flask,flask,Web & Frameworks,CareerAI Tech Taxonomy
+Django,django,Web & Frameworks,CareerAI Tech Taxonomy
+FastAPI,fastapi,Web & Frameworks,CareerAI Tech Taxonomy
+Spring,spring,Web & Frameworks,CareerAI Tech Taxonomy
+Spring Boot,spring boot,Web & Frameworks,CareerAI Tech Taxonomy
+Hibernate,hibernate,Web & Frameworks,CareerAI Tech Taxonomy
+ASP.NET,asp.net,Web & Frameworks,CareerAI Tech Taxonomy
+.NET,.net,Web & Frameworks,CareerAI Tech Taxonomy
+Laravel,laravel,Web & Frameworks,CareerAI Tech Taxonomy
+Ruby on Rails,ruby on rails,Web & Frameworks,CareerAI Tech Taxonomy
+GraphQL,graphql,Web & Frameworks,CareerAI Tech Taxonomy
+REST API,rest api,Web & Frameworks,CareerAI Tech Taxonomy
+WebSockets,websockets,Web & Frameworks,CareerAI Tech Taxonomy
+Redux,redux,Web & Frameworks,CareerAI Tech Taxonomy
+Webpack,webpack,Web & Frameworks,CareerAI Tech Taxonomy
+Vite,vite,Web & Frameworks,CareerAI Tech Taxonomy
+JSON,json,Web & Frameworks,CareerAI Tech Taxonomy
+XML,xml,Web & Frameworks,CareerAI Tech Taxonomy
+AJAX,ajax,Web & Frameworks,CareerAI Tech Taxonomy
+Microservices,microservices,Web & Frameworks,CareerAI Tech Taxonomy
+WordPress,wordpress,Web & Frameworks,CareerAI Tech Taxonomy
+UI/UX,ui/ux,Web & Frameworks,CareerAI Tech Taxonomy
+Figma,figma,Web & Frameworks,CareerAI Tech Taxonomy
+Flutter,flutter,Web & Frameworks,CareerAI Tech Taxonomy
+React Native,react native,Web & Frameworks,CareerAI Tech Taxonomy
+Android,android,Web & Frameworks,CareerAI Tech Taxonomy
+iOS,ios,Web & Frameworks,CareerAI Tech Taxonomy
+Selenium,selenium,Web & Frameworks,CareerAI Tech Taxonomy
+Streamlit,streamlit,Web & Frameworks,CareerAI Tech Taxonomy
+Gradio,gradio,Web & Frameworks,CareerAI Tech Taxonomy
+Machine Learning,machine learning,Data Science & AI/ML,CareerAI Tech Taxonomy
+Deep Learning,deep learning,Data Science & AI/ML,CareerAI Tech Taxonomy
+Artificial Intelligence,artificial intelligence,Data Science & AI/ML,CareerAI Tech Taxonomy
+Natural Language Processing,natural language processing,Data Science & AI/ML,CareerAI Tech Taxonomy
+Computer Vision,computer vision,Data Science & AI/ML,CareerAI Tech Taxonomy
+Data Science,data science,Data Science & AI/ML,CareerAI Tech Taxonomy
+Data Analysis,data analysis,Data Science & AI/ML,CareerAI Tech Taxonomy
+Data Mining,data mining,Data Science & AI/ML,CareerAI Tech Taxonomy
+Data Visualization,data visualization,Data Science & AI/ML,CareerAI Tech Taxonomy
+Data Engineering,data engineering,Data Science & AI/ML,CareerAI Tech Taxonomy
+Statistical Modeling,statistical modeling,Data Science & AI/ML,CareerAI Tech Taxonomy
+Statistics,statistics,Data Science & AI/ML,CareerAI Tech Taxonomy
+Probability,probability,Data Science & AI/ML,CareerAI Tech Taxonomy
+Linear Algebra,linear algebra,Data Science & AI/ML,CareerAI Tech Taxonomy
+Pandas,pandas,Data Science & AI/ML,CareerAI Tech Taxonomy
+NumPy,numpy,Data Science & AI/ML,CareerAI Tech Taxonomy
+SciPy,scipy,Data Science & AI/ML,CareerAI Tech Taxonomy
+Scikit-learn,scikit-learn,Data Science & AI/ML,CareerAI Tech Taxonomy
+TensorFlow,tensorflow,Data Science & AI/ML,CareerAI Tech Taxonomy
+Keras,keras,Data Science & AI/ML,CareerAI Tech Taxonomy
+PyTorch,pytorch,Data Science & AI/ML,CareerAI Tech Taxonomy
+XGBoost,xgboost,Data Science & AI/ML,CareerAI Tech Taxonomy
+LightGBM,lightgbm,Data Science & AI/ML,CareerAI Tech Taxonomy
+CatBoost,catboost,Data Science & AI/ML,CareerAI Tech Taxonomy
+Hugging Face,hugging face,Data Science & AI/ML,CareerAI Tech Taxonomy
+Transformers,transformers,Data Science & AI/ML,CareerAI Tech Taxonomy
+spaCy,spacy,Data Science & AI/ML,CareerAI Tech Taxonomy
+NLTK,nltk,Data Science & AI/ML,CareerAI Tech Taxonomy
+OpenCV,opencv,Data Science & AI/ML,CareerAI Tech Taxonomy
+Matplotlib,matplotlib,Data Science & AI/ML,CareerAI Tech Taxonomy
+Seaborn,seaborn,Data Science & AI/ML,CareerAI Tech Taxonomy
+Plotly,plotly,Data Science & AI/ML,CareerAI Tech Taxonomy
+Power BI,power bi,Data Science & AI/ML,CareerAI Tech Taxonomy
+Tableau,tableau,Data Science & AI/ML,CareerAI Tech Taxonomy
+Excel,excel,Data Science & AI/ML,CareerAI Tech Taxonomy
+ETL,etl,Data Science & AI/ML,CareerAI Tech Taxonomy
+Apache Spark,apache spark,Data Science & AI/ML,CareerAI Tech Taxonomy
+PySpark,pyspark,Data Science & AI/ML,CareerAI Tech Taxonomy
+Hadoop,hadoop,Data Science & AI/ML,CareerAI Tech Taxonomy
+Hive,hive,Data Science & AI/ML,CareerAI Tech Taxonomy
+Kafka,kafka,Data Science & AI/ML,CareerAI Tech Taxonomy
+Airflow,airflow,Data Science & AI/ML,CareerAI Tech Taxonomy
+dbt,dbt,Data Science & AI/ML,CareerAI Tech Taxonomy
+Snowflake,snowflake,Data Science & AI/ML,CareerAI Tech Taxonomy
+BigQuery,bigquery,Data Science & AI/ML,CareerAI Tech Taxonomy
+LLM,llm,Data Science & AI/ML,CareerAI Tech Taxonomy
+LangChain,langchain,Data Science & AI/ML,CareerAI Tech Taxonomy
+RAG,rag,Data Science & AI/ML,CareerAI Tech Taxonomy
+Feature Engineering,feature engineering,Data Science & AI/ML,CareerAI Tech Taxonomy
+Time Series,time series,Data Science & AI/ML,CareerAI Tech Taxonomy
+A/B Testing,a/b testing,Data Science & AI/ML,CareerAI Tech Taxonomy
+Reinforcement Learning,reinforcement learning,Data Science & AI/ML,CareerAI Tech Taxonomy
+MLflow,mlflow,Data Science & AI/ML,CareerAI Tech Taxonomy
+MLOps,mlops,Data Science & AI/ML,CareerAI Tech Taxonomy
+MySQL,mysql,Databases,CareerAI Tech Taxonomy
+PostgreSQL,postgresql,Databases,CareerAI Tech Taxonomy
+SQLite,sqlite,Databases,CareerAI Tech Taxonomy
+MongoDB,mongodb,Databases,CareerAI Tech Taxonomy
+Redis,redis,Databases,CareerAI Tech Taxonomy
+Oracle,oracle,Databases,CareerAI Tech Taxonomy
+SQL Server,sql server,Databases,CareerAI Tech Taxonomy
+MariaDB,mariadb,Databases,CareerAI Tech Taxonomy
+Cassandra,cassandra,Databases,CareerAI Tech Taxonomy
+DynamoDB,dynamodb,Databases,CareerAI Tech Taxonomy
+Elasticsearch,elasticsearch,Databases,CareerAI Tech Taxonomy
+Firebase,firebase,Databases,CareerAI Tech Taxonomy
+Firestore,firestore,Databases,CareerAI Tech Taxonomy
+Neo4j,neo4j,Databases,CareerAI Tech Taxonomy
+Supabase,supabase,Databases,CareerAI Tech Taxonomy
+CouchDB,couchdb,Databases,CareerAI Tech Taxonomy
+InfluxDB,influxdb,Databases,CareerAI Tech Taxonomy
+Database Design,database design,Databases,CareerAI Tech Taxonomy
+NoSQL,nosql,Databases,CareerAI Tech Taxonomy
+RDBMS,rdbms,Databases,CareerAI Tech Taxonomy
+AWS,aws,Cloud & DevOps,CareerAI Tech Taxonomy
+Azure,azure,Cloud & DevOps,CareerAI Tech Taxonomy
+GCP,gcp,Cloud & DevOps,CareerAI Tech Taxonomy
+Docker,docker,Cloud & DevOps,CareerAI Tech Taxonomy
+Kubernetes,kubernetes,Cloud & DevOps,CareerAI Tech Taxonomy
+Terraform,terraform,Cloud & DevOps,CareerAI Tech Taxonomy
+Ansible,ansible,Cloud & DevOps,CareerAI Tech Taxonomy
+Jenkins,jenkins,Cloud & DevOps,CareerAI Tech Taxonomy
+GitHub Actions,github actions,Cloud & DevOps,CareerAI Tech Taxonomy
+GitLab CI,gitlab ci,Cloud & DevOps,CareerAI Tech Taxonomy
+CI/CD,ci/cd,Cloud & DevOps,CareerAI Tech Taxonomy
+Linux,linux,Cloud & DevOps,CareerAI Tech Taxonomy
+Ubuntu,ubuntu,Cloud & DevOps,CareerAI Tech Taxonomy
+Unix,unix,Cloud & DevOps,CareerAI Tech Taxonomy
+Nginx,nginx,Cloud & DevOps,CareerAI Tech Taxonomy
+Apache,apache,Cloud & DevOps,CareerAI Tech Taxonomy
+Helm,helm,Cloud & DevOps,CareerAI Tech Taxonomy
+Prometheus,prometheus,Cloud & DevOps,CareerAI Tech Taxonomy
+Grafana,grafana,Cloud & DevOps,CareerAI Tech Taxonomy
+ELK Stack,elk stack,Cloud & DevOps,CareerAI Tech Taxonomy
+Datadog,datadog,Cloud & DevOps,CareerAI Tech Taxonomy
+CloudFormation,cloudformation,Cloud & DevOps,CareerAI Tech Taxonomy
+VPC,vpc,Cloud & DevOps,CareerAI Tech Taxonomy
+EC2,ec2,Cloud & DevOps,CareerAI Tech Taxonomy
+S3,s3,Cloud & DevOps,CareerAI Tech Taxonomy
+AWS Lambda,aws lambda,Cloud & DevOps,CareerAI Tech Taxonomy
+ECS,ecs,Cloud & DevOps,CareerAI Tech Taxonomy
+EKS,eks,Cloud & DevOps,CareerAI Tech Taxonomy
+IAM,iam,Cloud & DevOps,CareerAI Tech Taxonomy
+DevOps,devops,Cloud & DevOps,CareerAI Tech Taxonomy
+Site Reliability Engineering,site reliability engineering,Cloud & DevOps,CareerAI Tech Taxonomy
+Virtualization,virtualization,Cloud & DevOps,CareerAI Tech Taxonomy
+VMware,vmware,Cloud & DevOps,CareerAI Tech Taxonomy
+Heroku,heroku,Cloud & DevOps,CareerAI Tech Taxonomy
+Vercel,vercel,Cloud & DevOps,CareerAI Tech Taxonomy
+Netlify,netlify,Cloud & DevOps,CareerAI Tech Taxonomy
+Serverless,serverless,Cloud & DevOps,CareerAI Tech Taxonomy
+OpenShift,openshift,Cloud & DevOps,CareerAI Tech Taxonomy
+Cybersecurity,cybersecurity,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Network Security,network security,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Information Security,information security,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Penetration Testing,penetration testing,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Ethical Hacking,ethical hacking,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Vulnerability Assessment,vulnerability assessment,Cybersecurity & Networking,CareerAI Tech Taxonomy
+SIEM,siem,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Splunk,splunk,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Wireshark,wireshark,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Nmap,nmap,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Metasploit,metasploit,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Burp Suite,burp suite,Cybersecurity & Networking,CareerAI Tech Taxonomy
+OWASP,owasp,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Firewall,firewall,Cybersecurity & Networking,CareerAI Tech Taxonomy
+IDS/IPS,ids/ips,Cybersecurity & Networking,CareerAI Tech Taxonomy
+VPN,vpn,Cybersecurity & Networking,CareerAI Tech Taxonomy
+TCP/IP,tcp/ip,Cybersecurity & Networking,CareerAI Tech Taxonomy
+DNS,dns,Cybersecurity & Networking,CareerAI Tech Taxonomy
+HTTP,http,Cybersecurity & Networking,CareerAI Tech Taxonomy
+HTTPS,https,Cybersecurity & Networking,CareerAI Tech Taxonomy
+SSL/TLS,ssl/tls,Cybersecurity & Networking,CareerAI Tech Taxonomy
+OAuth,oauth,Cybersecurity & Networking,CareerAI Tech Taxonomy
+JWT,jwt,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Cryptography,cryptography,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Incident Response,incident response,Cybersecurity & Networking,CareerAI Tech Taxonomy
+SOC Analysis,soc analysis,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Threat Intelligence,threat intelligence,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Malware Analysis,malware analysis,Cybersecurity & Networking,CareerAI Tech Taxonomy
+ISO 27001,iso 27001,Cybersecurity & Networking,CareerAI Tech Taxonomy
+NIST,nist,Cybersecurity & Networking,CareerAI Tech Taxonomy
+SOC 2,soc 2,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Active Directory,active directory,Cybersecurity & Networking,CareerAI Tech Taxonomy
+LDAP,ldap,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Zero Trust,zero trust,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Forensics,forensics,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Kali Linux,kali linux,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Risk Assessment,risk assessment,Cybersecurity & Networking,CareerAI Tech Taxonomy
+Git,git,Tools & Engineering Practices,CareerAI Tech Taxonomy
+GitHub,github,Tools & Engineering Practices,CareerAI Tech Taxonomy
+GitLab,gitlab,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Bitbucket,bitbucket,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Jira,jira,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Confluence,confluence,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Postman,postman,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Swagger,swagger,Tools & Engineering Practices,CareerAI Tech Taxonomy
+VS Code,vs code,Tools & Engineering Practices,CareerAI Tech Taxonomy
+PyCharm,pycharm,Tools & Engineering Practices,CareerAI Tech Taxonomy
+IntelliJ IDEA,intellij idea,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Eclipse,eclipse,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Jupyter,jupyter,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Google Colab,google colab,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Maven,maven,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Gradle,gradle,Tools & Engineering Practices,CareerAI Tech Taxonomy
+npm,npm,Tools & Engineering Practices,CareerAI Tech Taxonomy
+pip,pip,Tools & Engineering Practices,CareerAI Tech Taxonomy
+pytest,pytest,Tools & Engineering Practices,CareerAI Tech Taxonomy
+JUnit,junit,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Unit Testing,unit testing,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Integration Testing,integration testing,Tools & Engineering Practices,CareerAI Tech Taxonomy
+TDD,tdd,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Agile,agile,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Scrum,scrum,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Kanban,kanban,Tools & Engineering Practices,CareerAI Tech Taxonomy
+SDLC,sdlc,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Object-Oriented Programming,object-oriented programming,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Design Patterns,design patterns,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Data Structures and Algorithms,data structures and algorithms,Tools & Engineering Practices,CareerAI Tech Taxonomy
+System Design,system design,Tools & Engineering Practices,CareerAI Tech Taxonomy
+API Development,api development,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Debugging,debugging,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Code Review,code review,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Technical Documentation,technical documentation,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Troubleshooting,troubleshooting,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Problem Solving,problem solving,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Communication,communication,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Team Leadership,team leadership,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Project Management,project management,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Blockchain,blockchain,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Web3,web3,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Smart Contracts,smart contracts,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Arduino,arduino,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Raspberry Pi,raspberry pi,Tools & Engineering Practices,CareerAI Tech Taxonomy
+IoT,iot,Tools & Engineering Practices,CareerAI Tech Taxonomy
+Django-Suit,django-suit,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Xadmin,django-xadmin,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Flask-Admin,flask-admin,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Flower,flower,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Patterns,python-patterns,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Simple-Captcha,django-simple-captcha,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Simple-Spam-Blocker,django-simple-spam-blocker,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Compressor,django-compressor,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Pipeline,django-pipeline,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Storages,django-storages,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Fileconveyor,fileconveyor,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Flask-Assets,flask-assets,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Jinja-Assets-Compressor,jinja-assets-compressor,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Elastic-Transcoder,django-elastic-transcoder,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Id3Reader,id3reader,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Allauth,django-allauth,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Oauth-Toolkit,django-oauth-toolkit,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Flask-Oauthlib,flask-oauthlib,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Oauth2,python-oauth2,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Social-Auth,python-social-auth,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Jws,python-jws,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Jwt,python-jwt,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Pybuilder,pybuilder,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Cms,django-cms,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Beaker,beaker,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Cache-Machine,django-cache-machine,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Cacheops,django-cacheops,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Viewlet,django-viewlet,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Pycallgraph,pycallgraph,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Fire,python-fire,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Prompt-Toolkit,python-prompt-toolkit,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Aws-Cli,aws-cli,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Bashplotlib,bashplotlib,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Caniusepython3,caniusepython3,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Cookiecutter,cookiecutter,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Pathpicker,pathpicker,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Saws,saws,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Future,python-future,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Modernize,python-modernize,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Pyocr,pyocr,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Configparser,configparser,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Decouple,python-decouple,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Colander,colander,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Jsonschema,jsonschema,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Valideer,valideer,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Altair,altair,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Pygraphviz,pygraphviz,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Pyqtgraph,pyqtgraph,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Mysql-Python,mysql-python,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Mysqlclient,mysqlclient,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Oursql,oursql,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Pymysql,pymysql,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Txpostgres,txpostgres,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Pymssql,pymssql,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Cassandra-Python-Driver,cassandra-python-driver,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Pymongo,pymongo,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Redis-Py,redis-py,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Txredis,txredis,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Line_Profiler,line_profiler,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Memory_Profiler,memory_profiler,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Cloud-Init,cloud-init,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Supervisor,supervisor,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Pyinstaller,pyinstaller,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Oscar,django-oscar,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Shop,django-shop,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Currencies,python-currencies,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Forex-Python,forex-python,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Mode,python-mode,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Spyder,spyder,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Flanker,flanker,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Virtualenvwrapper,virtualenvwrapper,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Imghdr,imghdr,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Magic,python-magic,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Bootstrap3,django-bootstrap3,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Crispy-Forms,django-crispy-forms,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Remote-Forms,django-remote-forms,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Tkinter,tkinter,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Wxpython,wxpython,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Countries,django-countries,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Geodjango,geodjango,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Geojson,geojson,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Cssutils,cssutils,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Html5Lib,html5lib,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Lxml,lxml,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Xmldataset,xmldataset,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Xmltodict,xmltodict,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Qrcode,python-qrcode,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Scikit-Image,scikit-image,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Thumbor,thumbor,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Clpython,clpython,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Cpython,cpython,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Ironpython,ironpython,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Micropython,micropython,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Bpython,bpython,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Ptpython,ptpython,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Apscheduler,apscheduler,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Schedule,django-schedule,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Spark,spark,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python(X,python(x,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Pythonlibs,pythonlibs,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Pythonnet,pythonnet,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Winpython,winpython,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Snownlp,snownlp,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Pulsar,pulsar,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Activity-Stream,django-activity-stream,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Sqlalchemy,sqlalchemy,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Awesome-Sqlalchemy,awesome-sqlalchemy,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Orator,orator,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Sql,python-sql,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Guardian,django-guardian,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Rules,django-rules,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Delegator.Py Subprocesses For,delegator.py subprocesses for,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Tensorrec,tensorrec,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Rest-Framework,django-rest-framework,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Tastypie,django-tastypie,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Flask-Api-Utils,flask-api-utils,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Flask-Api,flask-api,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Flask-Restful,flask-restful,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Flask-Restless,flask-restless,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Restless,restless,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Apistar,apistar,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Simplejsonrpcserver,simplejsonrpcserver,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Simplexmlrpcserver,simplexmlrpcserver,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Biopython,biopython,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Networkx,networkx,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Haystack,django-haystack,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Pysolr,pysolr,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Lambda,python-lambda,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Marmir,marmir,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Pyexcel,pyexcel,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Docx,python-docx,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Xlsxwriter,xlsxwriter,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Pdfminer,pdfminer,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Markdown,python-markdown,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Lektor,lektor,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Tinkerer,tinkerer,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Taggit,django-taggit,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Splinter,splinter,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Vcr.Py,vcr.py,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Mixer,mixer,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Faker,faker,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Radar,radar,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Slugify,python-slugify,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Parser,parser,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Nameparser,python-nameparser,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-User-Agents,python-user-agents,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Sqlparse,sqlparse,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Apache-Libcloud,apache-libcloud,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Wordpress,django-wordpress,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Google-Api-Python-Client,google-api-python-client,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Scikit-Video,scikit-video,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Html2Text,html2text,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Micawber,micawber,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Newspaper,newspaper,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Opengraph,opengraph,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Goose,python-goose,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Python-Readability,python-readability,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Feedparser,feedparser,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Pyspider,pyspider,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Robobrowser,robobrowser,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Awesome-Django,awesome-django,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Awesome-Flask,awesome-flask,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Autobahnpython,autobahnpython,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Crossbar,crossbar,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Django-Socketio,django-socketio,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Websocket-For-Python,websocket-for-python,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Shell,shell,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+User Stories,user stories,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+erp,erp,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Enterprise Resource Planning,enterprise resource planning,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Rest,rest,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+crm,crm,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Vb Script,vb script,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Microsoft Sql,microsoft sql,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Microsoft Powerpoint,microsoft powerpoint,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Powerpoint,powerpoint,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Microsoft Excel,microsoft excel,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Zookeeper,zookeeper,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Openserver,openserver,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Customer Service,customer service,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Digital Marketing,digital marketing,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Testing,testing,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Networking,networking,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+sap,sap,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Computer Science,computer science,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Customer Experience,customer experience,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Product Owner,product owner,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Illustrator,illustrator,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Data Center,data center,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Network Design,network design,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+R (Programming Language),r (programming language),Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+pr,pr,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Customer-Facing,customer-facing,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Security Clearance,security clearance,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Higher Education,higher education,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+User Experience,user experience,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Cloud,cloud,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Cisco,cisco,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Call Center,call center,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+sas,sas,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Digital Media,digital media,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Operational Excellence,operational excellence,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Stakeholder Management,stakeholder management,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Customer Requirements,customer requirements,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+End User,end user,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Ms Excel,ms excel,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Graphic Design,graphic design,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+api,api,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Twitter,twitter,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Vendor Management,vendor management,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Photography,photography,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+cpr,cpr,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Scripting,scripting,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+General Ledger,general ledger,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Apis,apis,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Customer Facing,customer facing,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Computer Applications,computer applications,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Physical Security,physical security,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Computer Software,computer software,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Html5,html5,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Pay Per Click,pay per click,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Customer Management,customer management,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Network Configuration,network configuration,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Security,security,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Virtualized Networks,virtualized networks,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Network Automation,network automation,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Cloud Management,cloud management,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)
+Salesforce,salesforce,Technical (External Taxonomy),Curated IT/CS taxonomy (supplemented when external skills.csv is available)

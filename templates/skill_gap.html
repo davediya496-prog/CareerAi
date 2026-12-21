@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% block title %}Skill Gap Analysis{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-md-5">
+  <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">Skill Gap Analysis</h2>
+      <p class="text-muted-cai mb-0">Compare your extracted skills against dataset job requirements and prioritize what to learn next.</p>
+    </div>
+    {% if user_resumes %}
+    <div class="d-flex flex-wrap gap-2">
+      <select class="form-select form-select-sm" style="min-width: 200px;" onchange="if(this.value) window.location='/skill-gap/' + this.value;">
+        {% for r in user_resumes %}
+        <option value="{{ r.id }}" {% if resume and r.id == resume.id %}selected{% endif %}>{{ r.original_filename }}</option>
+        {% endfor %}
+      </select>
+      {% if recommendations %}
+      <select class="form-select form-select-sm" style="min-width: 220px;" onchange="window.location='/skill-gap/{{ resume.id }}' + (this.value ? '?job_id=' + this.value : '');">
+        <option value="" {% if not focus_job_id %}selected{% endif %}>All Top Matched Roles</option>
+        {% for rec in recommendations %}
+        <option value="{{ rec.job_id }}" {% if focus_job_id == rec.job_id %}selected{% endif %}>#{{ rec.rank_position }} {{ rec.title }}</option>
+        {% endfor %}
+      </select>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+  {% if not resume or not gap %}
+  <div class="cai-card p-5 text-center">
+    <h5 class="fw-bold mb-2">No Resume Selected</h5>
+    <p class="text-muted-cai mb-4">Upload a resume to generate a visual skill gap comparison.</p>
+    <a href="{{ url_for('upload') }}" class="btn btn-cai-primary">Upload Resume</a>
+  </div>
+  {% else %}
+  <!-- KPI Overview -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="cai-card p-4">
+        <div class="small text-muted-cai fw-semibold">Skill Match Percentage</div>
+        <div class="fs-2 fw-bold text-primary-cai mt-1">{{ gap.skill_match_percentage|round(1) }}%</div>
+        <div class="progress cai-progress mt-2">
+          <div class="progress-bar" style="width: {{ gap.skill_match_percentage }}%;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="cai-card p-4">
+        <div class="small text-muted-cai fw-semibold">Existing Skills Detected</div>
+        <div class="fs-2 fw-bold text-success mt-1">{{ gap.existing_skills|length }}</div>
+        <div class="small text-muted-cai mt-1">Normalized across technical categories</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="cai-card p-4">
+        <div class="small text-muted-cai fw-semibold">Missing Target Skills</div>
+        <div class="fs-2 fw-bold text-danger mt-1">{{ gap.missing_skills|length }}</div>
+        <div class="small text-muted-cai mt-1">
+          {% if gap.focus_job %}Compared to <strong>{{ gap.focus_job.title }}</strong>{% else %}Across top recommended roles{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Row -->
+  <div class="row g-4 mb-4">
+    <div class="col-lg-5">
+      <div class="cai-card p-4 h-100">
+        <h5 class="fw-bold mb-1">Skill Coverage Ratio</h5>
+        <p class="small text-muted-cai mb-3">Matched vs missing required skills</p>
+        <div class="chart-container">
+          <canvas id="coverageDoughnut"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="cai-card p-4 h-100">
+        <h5 class="fw-bold mb-1">Role-by-Role Match vs Skill Gap (%)</h5>
+        <p class="small text-muted-cai mb-3">Overlap percentage across your top recommended roles</p>
+        <div class="chart-container">
+          <canvas id="roleGapChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Existing vs Missing Lists -->
+  <div class="row g-4 mb-4">
+    <div class="col-lg-6">
+      <div class="cai-card p-4 h-100">
+        <h5 class="fw-bold text-success mb-3"><i class="bi bi-check-circle me-2"></i>Your Existing Skills ({{ gap.existing_skills|length }})</h5>
+        <div>
+          {% for sk in gap.existing_skills %}
+          <span class="skill-tag skill-tag-match">{{ sk }}</span>
+          {% else %}
+          <span class="text-muted-cai small">No skills identified.</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="cai-card p-4 h-100">
+        <h5 class="fw-bold text-danger mb-3"><i class="bi bi-exclamation-circle me-2"></i>Missing Skills ({{ gap.missing_skills|length }})</h5>
+        <div>
+          {% for sk in gap.missing_skills %}
+          <span class="skill-tag skill-tag-missing">{{ sk }}</span>
+          {% else %}
+          <span class="text-success small fw-semibold"><i class="bi bi-check-all me-1"></i>No missing required skills for this selection!</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Learning Priorities Table -->
+  <div class="cai-card p-4">
+    <h5 class="fw-bold mb-1">Suggested Learning Priorities</h5>
+    <p class="small text-muted-cai mb-3">Ranked by how frequently each missing skill appears in your target job profiles.</p>
+    {% if gap.learning_priorities %}
+    <div class="table-responsive">
+      <table class="table cai-table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Skill to Learn</th>
+            <th>Priority</th>
+            <th>Role Demand</th>
+            <th>Suggested Topics to Learn</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in gap.learning_priorities %}
+          <tr>
+            <td class="fw-bold">{{ item.skill }}</td>
+            <td>
+              <span class="badge bg-{{ item.badge }}-subtle text-{{ item.badge if item.badge != 'warning' else 'warning-emphasis' }} rounded-pill px-3 py-1">
+                {{ item.priority }}
+              </span>
+            </td>
+            <td style="min-width: 170px;">
+              <div class="small fw-semibold mb-1">{{ item.demand_count }} / {{ item.total_jobs }} roles ({{ item.demand_pct }}%)</div>
+              <div class="progress cai-progress">
+                <div class="progress-bar" style="width: {{ item.demand_pct }}%;"></div>
+              </div>
+            </td>
+            <td class="small text-muted-cai">
+              <div class="fw-medium text-dark">{{ item.topics_to_learn }}</div>
+              <div style="font-size: 0.78rem;">Appears in {{ item.demand_count }} of {{ item.total_jobs }} matched role(s).</div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="text-muted-cai mb-0">No urgent learning gaps identified for this target selection.</p>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if gap %}
+<script>
+  const cd = {{ gap.chart_data | tojson }};
+  const dCanvas = document.getElementById('coverageDoughnut');
+  if (dCanvas) {
+    new Chart(dCanvas, {
+      type: 'doughnut',
+      data: {
+        labels: ['Matched Skills', 'Missing Skills'],
+        datasets: [{
+          data: [cd.matched_count, cd.missing_count],
+          backgroundColor: ['#10b981', '#ef4444'],
+          borderWidth: 0,
+          hoverOffset: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '65%',
+        plugins: { legend: { position: 'bottom' } }
+      }
+    });
+  }
+
+  const rCanvas = document.getElementById('roleGapChart');
+  if (rCanvas && cd.role_labels.length > 0) {
+    new Chart(rCanvas, {
+      type: 'bar',
+      data: {
+        labels: cd.role_labels,
+        datasets: [
+          {
+            label: 'Skill Match (%)',
+            data: cd.role_match_pct,
+            backgroundColor: '#5b5ce6',
+            borderRadius: 6
+          },
+          {
+            label: 'Skill Gap (%)',
+            data: cd.role_gap_pct,
+            backgroundColor: '#fca5a5',
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } },
+        scales: {
+          x: { stacked: true, grid: { display: false } },
+          y: { stacked: true, max: 100, grid: { color: '#eef1f8' } }
+        }
+      }
+    });
+  }
+</script>
+{% endif %}
+{% endblock %}
