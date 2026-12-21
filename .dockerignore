@@ -1,0 +1,14 @@
+.git
+.venv
+venv
+__pycache__
+.pytest_cache
+.env
+*.log
+*.tmp
+uploads/*
+!uploads/.gitkeep
+dataset/raw/
+dataset/resume_dataset.csv
+docs/
+tests/

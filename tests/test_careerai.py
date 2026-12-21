@@ -321,6 +321,16 @@ def test_flask_public_and_protected_routes():
     assert data["classifier_ready"] is True
 
 
+def test_demo_mode_displays_temporary_data_warning():
+    app = create_app(TestingConfig)
+    app.config["DEMO_MODE"] = True
+
+    response = app.test_client().get("/")
+
+    assert response.status_code == 200
+    assert b"Do not upload sensitive documents" in response.data
+
+
 # ------------------------------------------------------------------
 # 8. Large / Unlimited Resume Uploads & Error Handling
 # ------------------------------------------------------------------

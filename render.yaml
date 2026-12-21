@@ -1,32 +1,23 @@
 services:
   - type: web
     name: careerai
-    runtime: python
+    runtime: docker
     plan: free
-    buildCommand: pip install -r requirements.txt
-    preDeployCommand: python scripts/init_database.py --setup
-    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     healthCheckPath: /api/health
     envVars:
       - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
         generateValue: true
       - key: FLASK_ENV
         value: production
       - key: FLASK_DEBUG
         value: "False"
+      - key: DEMO_MODE
+        value: "True"
       - key: SESSION_COOKIE_SECURE
         value: "True"
-      - key: MYSQL_HOST
-        sync: false
-      - key: MYSQL_PORT
-        value: "3306"
-      - key: MYSQL_USER
-        sync: false
-      - key: MYSQL_PASSWORD
-        sync: false
-      - key: MYSQL_DATABASE
-        sync: false
       - key: ADMIN_EMAIL
         value: admin@careerai.local
-      - key: ADMIN_PASSWORD
-        sync: false

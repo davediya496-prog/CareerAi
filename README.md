@@ -6,6 +6,12 @@ A complete, modular, production-style web application built as a **B.Tech Comput
 
 CareerAI parses uploaded PDF and DOCX resumes, extracts contact details and technical skills via NLP, computes a transparent deterministic resume score out of 100, predicts career categories using real trained Scikit-learn classifiers, ranks relevant dataset job profiles using **TF-IDF + Cosine Similarity + Skill Overlap**, performs **Skill Gap Analysis**, and provides a role-based **Admin Panel** with dataset statistics and model evaluation metrics.
 
+## Free Online Demo
+
+The Render Blueprint in `render.yaml` can deploy a public demo with registration, login, resume analysis, and job recommendations. The free container runs the Flask app and MariaDB together; it may sleep when idle, and its temporary filesystem is cleared when it restarts or redeploys. This resets demo accounts, database records, and uploaded resumes. Do not upload sensitive resumes or use this free demo for production.
+
+To deploy, connect this GitHub repository to Render and create a Blueprint from `render.yaml`. Render generates the app secret and initial admin password; view the generated `ADMIN_PASSWORD` in the service's environment settings if you need the demo admin account.
+
 ---
 
 ## Key Features

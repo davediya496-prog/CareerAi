@@ -14,6 +14,7 @@ class Config:
     SECRET_KEY = os.getenv("SECRET_KEY") or secrets.token_hex(32)
     FLASK_ENV = os.getenv("FLASK_ENV", "development")
     DEBUG = os.getenv("FLASK_DEBUG", "False").lower() in ("1", "true", "yes")
+    DEMO_MODE = os.getenv("DEMO_MODE", "False").lower() in ("1", "true", "yes")
 
     # MySQL configuration
     MYSQL_HOST = os.getenv("MYSQL_HOST", "127.0.0.1")
