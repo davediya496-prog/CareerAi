@@ -12,6 +12,18 @@ The Render Blueprint in `render.yaml` can deploy a public demo with registration
 
 To deploy, connect this GitHub repository to Render and create a Blueprint from `render.yaml`. Render generates the app secret and initial admin password; view the generated `ADMIN_PASSWORD` in the service's environment settings if you need the demo admin account.
 
+### Static showcase on Surge
+
+`surge-showcase/` contains a static project overview only. It does not run Flask, login, database, resume upload, or analysis features. Surge URLs are public and are not password-protected; do not use a secret URL to protect private information.
+
+After installing the Surge CLI and signing in to your Surge account, publish the folder with a unique domain:
+
+```powershell
+surge .\surge-showcase careerai-your-unique-name.surge.sh
+```
+
+For the working application, use the Render instructions above instead.
+
 ---
 
 ## Key Features

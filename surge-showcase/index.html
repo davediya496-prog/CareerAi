@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CareerAI is an AI-powered resume analyzer and job recommendation academic project.">
+  <title>CareerAI | Resume Intelligence</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17213d;
+      --muted: #65708b;
+      --purple: #6258ed;
+      --blue: #4285f4;
+      --pale: #f5f6fc;
+      --line: #e4e8f2;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--pale);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1120px;
+      margin: auto;
+      padding: 18px 24px;
+    }
+
+    .brand { font-size: 1.12rem; font-weight: 800; text-decoration: none; }
+    .brand span { color: var(--purple); }
+    .nav-link { color: var(--muted); font-size: .92rem; text-decoration: none; }
+
+    .wrap { max-width: 1120px; margin: auto; padding: 24px; }
+
+    .notice {
+      margin: 12px 0 34px;
+      padding: 13px 16px;
+      border: 1px solid #f1d88d;
+      border-radius: 12px;
+      color: #664d03;
+      background: #fff8df;
+      font-size: .92rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 48px;
+      padding: 34px 0 72px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 12px;
+      border: 1px solid #dedcff;
+      border-radius: 99px;
+      color: var(--purple);
+      background: #f0efff;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    h1 { margin: 18px 0; font-size: clamp(2.35rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -.04em; }
+    h1 span { color: var(--purple); }
+    .lead { max-width: 650px; color: var(--muted); font-size: 1.08rem; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .button {
+      display: inline-block;
+      padding: 11px 18px;
+      border: 1px solid var(--purple);
+      border-radius: 10px;
+      color: white;
+      background: var(--purple);
+      font-size: .94rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button.secondary { color: var(--purple); background: white; }
+
+    .panel, .card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 12px 32px rgba(34, 45, 80, .06);
+    }
+
+    .panel { padding: 26px; }
+    .panel h2 { margin: 0 0 18px; font-size: 1.14rem; }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin: 12px 0;
+      padding: 13px;
+      border-radius: 12px;
+      background: var(--pale);
+    }
+
+    .step-number {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      flex: 0 0 34px;
+      border-radius: 10px;
+      color: var(--purple);
+      background: #eae9ff;
+      font-weight: 800;
+    }
+
+    .step small { display: block; color: var(--muted); }
+    section { padding: 24px 0 52px; }
+    .section-heading { max-width: 680px; margin-bottom: 24px; }
+    .section-heading h2 { margin: 0 0 8px; font-size: 1.8rem; }
+    .section-heading p { margin: 0; color: var(--muted); }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { padding: 21px; box-shadow: none; }
+    .card h3 { margin: 0 0 8px; font-size: 1.04rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .icon { margin-bottom: 9px; font-size: 1.45rem; }
+
+    .how {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: white;
+    }
+
+    .how p { margin: 8px 0; color: var(--muted); }
+    code { padding: 2px 6px; border-radius: 5px; background: #f0f1f7; color: #39405b; }
+    footer { padding: 25px 24px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .86rem; }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 24px; padding: 18px 0 48px; }
+      .grid { grid-template-columns: 1fr; }
+      .wrap { padding: 16px; }
+      .nav { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="#">Career<span>AI</span></a>
+    <a class="nav-link" href="https://github.com/davediya496-prog/CareerAi">View source on GitHub ↗</a>
+  </nav>
+
+  <main class="wrap">
+    <div class="notice" role="note">
+      <strong>Static showcase only:</strong> this Surge page does not run the app's login, resume uploads, or analysis. The page is public to anyone with its URL; Surge does not make this URL private or password-protected.
+    </div>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <span class="eyebrow">Academic project · NLP + Machine Learning</span>
+        <h1 id="hero-title">Turn your resume into <span>career insights</span></h1>
+        <p class="lead">
+          CareerAI is a Flask application that parses PDF and DOCX resumes, identifies skills,
+          scores resume content, predicts career categories, and matches candidates with job profiles.
+        </p>
+        <div class="actions">
+          <a class="button" href="https://github.com/davediya496-prog/CareerAi">Explore the project</a>
+          <a class="button secondary" href="https://github.com/davediya496-prog/CareerAi#local-setup--running-instructions-windows--xampp">How to run locally</a>
+        </div>
+      </div>
+
+      <aside class="panel" aria-label="Project workflow">
+        <h2>How the application works</h2>
+        <div class="step">
+          <span class="step-number">1</span>
+          <div><strong>Upload a resume</strong><small>PDF or DOCX, in the full local app</small></div>
+        </div>
+        <div class="step">
+          <span class="step-number">2</span>
+          <div><strong>Analyze skills and experience</strong><small>NLP extraction and transparent scoring</small></div>
+        </div>
+        <div class="step">
+          <span class="step-number">3</span>
+          <div><strong>Explore career matches</strong><small>ML category prediction and job recommendations</small></div>
+        </div>
+      </aside>
+    </section>
+
+    <section aria-labelledby="features-title">
+      <div class="section-heading">
+        <h2 id="features-title">What the project includes</h2>
+        <p>The real application runs locally or on a Python host with a database; this page is a static project overview.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon" aria-hidden="true">📄</div>
+          <h3>Resume analysis</h3>
+          <p>PDF/DOCX parsing, contact and section extraction, skill detection, and a transparent score.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🧠</div>
+          <h3>Career classification</h3>
+          <p>Trained Scikit-learn models predict a resume's career category from its content.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🎯</div>
+          <h3>Job recommendations</h3>
+          <p>TF-IDF similarity and skill overlap help rank relevant job profiles and highlight skill gaps.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🔐</div>
+          <h3>Accounts and access</h3>
+          <p>The full Flask app includes registration, login, password hashing, CSRF protection, and user-owned resume records.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🗂️</div>
+          <h3>Local data storage</h3>
+          <p>The full app uses MySQL/MariaDB for accounts, resumes, job data, and recommendations.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">📊</div>
+          <h3>Evaluation and history</h3>
+          <p>Model metrics, recommendations, saved jobs, applications, and skill-gap views are part of the application.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="local-title">
+      <div class="section-heading">
+        <h2 id="local-title">Run the full app on a PC</h2>
+        <p>Follow the repository README for prerequisites and setup. In short:</p>
+      </div>
+      <div class="how">
+        <p><strong>1.</strong> Install Python 3.12 and start a local MySQL/MariaDB service.</p>
+        <p><strong>2.</strong> Clone the repository and configure a private <code>.env</code> file.</p>
+        <p><strong>3.</strong> Install dependencies, initialize the database, and run <code>python app.py</code>.</p>
+        <p><strong>4.</strong> Open <code>http://127.0.0.1:5000</code> on that PC.</p>
+        <p><a href="https://github.com/davediya496-prog/CareerAi#local-setup--running-instructions-windows--xampp">Read the complete Windows setup guide →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    CareerAI · Flask · Python · Scikit-learn · NLTK · MySQL/MariaDB
+    · <a href="https://github.com/davediya496-prog/CareerAi">GitHub repository</a>
+  </footer>
+</body>
+</html>
