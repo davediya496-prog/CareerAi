@@ -37,3 +37,6 @@ requests>=2.32.0
 
 # Testing
 pytest>=8.3.0
+
+# Production hosting
+gunicorn==22.0.0
